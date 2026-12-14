@@ -1,0 +1,15 @@
+.git
+.venv
+.worktrees
+.superpowers
+dati
+uscite
+anteprime
+golden
+tests
+docs
+strumenti
+infra
+config/segreti.env
+**/__pycache__
+**/*.egg-info

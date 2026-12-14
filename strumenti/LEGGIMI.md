@@ -1,0 +1,32 @@
+# Telegram e giro orario
+
+## Chiave del bot
+
+Crea `config/segreti.env` (escluso da git) con una sola riga:
+
+```
+TELEGRAM_TOKEN=<la chiave data da @BotFather>
+```
+
+Non incollare mai la chiave in chat, nei messaggi o nei file versionati. Su Azure la chiave arriva ai lavori come
+segreto di Container Apps (variabile `TELEGRAM_TOKEN`), non da file.
+
+## Collegare la tua chat
+
+1. Su Telegram scrivi `/start` a @allertaconsumatori_bot.
+2. Dal progetto: `.venv\Scripts\python -m allerta.cli telegram collega --utente <tuo username>`.
+
+La chat viene salvata in `config/allerta.json` (`chat_utente`): solo da lì si accettano Conferma e Scarta.
+
+## Comandi
+
+- `allerta telegram`: legge le risposte, scarta dopo 24 ore i controlli senza risposta, manda i nuovi controlli, pubblica nel canale.
+- `allerta telegram --senza-pubblicare`: come sopra, ma niente post nel canale (per provare i controlli).
+- `allerta telegram aggiorna-testi`: riscrive la didascalia dei post già usciti quando è cambiata (per esempio dopo un nuovo formato). Va lanciato dopo `allerta genera`; le card non cambiano.
+- `allerta giro`: giro completo (prepara, estrai con gpt-4.1-mini, genera, telegram) sulla stessa finestra della pubblicazione (dal 24/09/2026, al massimo 30 giorni). Un passo che fallisce non ferma gli altri.
+- `allerta risposte`: legge una volta i tocchi sui pulsanti del bot (su Azure gira ogni minuto, perché Telegram tiene un tocco solo 150 secondi).
+
+Un solo giro alla volta: mentre lavora esiste `dati/giro.lock`. Se un giro si è chiuso male, il file scade da solo (dopo 2 ore, o dopo `ALLERTA_LOCK_TTL_MINUTES` minuti su Azure) o si cancella a mano.
+Se una pubblicazione si interrompe senza risposta da Telegram, non viene ripetuta: arriva un avviso al bot per controllare il canale.
+
+Con `ALLERTA_TELEGRAM=off` nessun comando parla con Telegram.

@@ -1,0 +1,20 @@
+# Parole e frasi vietate nei testi scritti da noi (modelli fissi e statistiche).
+# Una voce per riga; il confronto è su parole intere, senza maiuscole né accenti.
+# Esclusi i testi ufficiali riportati parola per parola e le schede (spec, sezione 12).
+veleno
+velenoso
+velenosa
+cancro
+mortale
+mortali
+letale
+letali
+killer
+strage
+terrore
+panico
+shock
+choc
+allarme
+nessuno e al sicuro
+condividi prima che

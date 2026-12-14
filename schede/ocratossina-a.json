@@ -1,0 +1,30 @@
+{
+  "id": "ocratossina-a",
+  "nome": "Ocratossina A",
+  "categoria": "micotossina",
+  "sinonimi": [
+    "ocratossin",
+    "ochratoxin"
+  ],
+  "cos_e": "Una micotossina: sostanza tossica prodotta da alcune muffe (Aspergillus e Penicillium).",
+  "dove_si_trova": "Soprattutto cereali e derivati; si trova anche in caffè, cacao, frutta essiccata (uva passa, fichi), spezie e peperoncino, vino e succo d'uva, liquirizia, salumi e formaggi.",
+  "effetti": "Negli studi sugli animali l'organo più colpito è il rene. L'IARC la classifica come «possibile cancerogeno per l'uomo» (gruppo 2B), sulla base di tumori renali negli animali da laboratorio; le prove nell'uomo sono insufficienti.",
+  "quando_rischio": "L'EFSA non ha trovato prove di tossicità acuta: il rischio riguarda l'esposizione ripetuta nel tempo. Nel 2020 ha indicato una possibile preoccupazione per la salute, soprattutto per i bambini che ne consumano molto, con un'incertezza elevata.",
+  "limite_legge": "I limiti UE cambiano da alimento ad alimento: per esempio 3 microgrammi per chilo nel caffè torrefatto (in grani o macinato) e nei cereali per il consumatore, 5 nel caffè solubile, 15 nelle spezie e 20 nel peperoncino (Reg. UE 2023/915).",
+  "fonti": [
+    {
+      "titolo": "IARC Monographs vol. 56 – Ochratoxin A",
+      "url": "https://inchem.org/documents/iarc/vol56/13-ochra.html"
+    },
+    {
+      "titolo": "EFSA – Risk assessment of ochratoxin A in food (2020)",
+      "url": "https://doi.org/10.2903/j.efsa.2020.6113"
+    },
+    {
+      "titolo": "Reg. (UE) 2023/915 – tenori massimi di alcuni contaminanti negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

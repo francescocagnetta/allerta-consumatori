@@ -1,0 +1,34 @@
+{
+  "id": "alcaloidi-tropanici",
+  "nome": "Alcaloidi tropanici",
+  "categoria": "tossina naturale",
+  "sinonimi": [
+    "tropanic",
+    "atropin",
+    "scopolamin",
+    "iosciamin",
+    "\\bdatura\\b",
+    "stramonio"
+  ],
+  "cos_e": "Sostanze naturali, come atropina e scopolamina, prodotte da piante della famiglia delle Solanacee, ad esempio lo stramonio (Datura stramonium).",
+  "dove_si_trova": "Arrivano negli alimenti quando semi di queste piante infestanti finiscono nei raccolti, soprattutto miglio, sorgo, grano saraceno, mais e prodotti derivati. Possono trovarsi anche in semi di lino, soia e girasole e, con semi o altre parti di queste piante, nelle tisane.",
+  "effetti": "Bloccano l'azione dell'acetilcolina nel sistema nervoso (effetto «anticolinergico»). Già a basse dosi possono rallentare temporaneamente il battito cardiaco e ridurre la salivazione; a dosi più alte possono comparire bocca secca, pupille dilatate, battito accelerato e sudorazione ridotta. Contaminazioni molto elevate hanno causato intossicazioni gravi.",
+  "quando_rischio": "Gli effetti sono acuti: compaiono poco dopo il consumo, sono transitori e queste sostanze non si accumulano nell'organismo. Per gli alimenti a base di cereali destinati a lattanti e bambini piccoli la legge UE fissa limiti più bassi.",
+  "limite_legge": "I limiti UE cambiano da alimento ad alimento: per la somma di atropina e scopolamina 5 microgrammi per chilo per mais, miglio e sorgo venduti al consumatore e le loro farine, compreso il mais per pop corn; 10 per il grano saraceno; 25 per le tisane (prodotto secco); negli alimenti per lattanti e bambini piccoli 1 per ciascuna sostanza (Reg. UE 2023/915).",
+  "fonti": [
+    {
+      "titolo": "FAO/OMS – Joint Expert Meeting on Tropane Alkaloids (2020), sintesi",
+      "url": "https://cdn.who.int/media/docs/default-source/food-safety/jecfa/summary-and-conclusions/tropane-alkaloids-expert-meeting_30-march-3-april-2020_executive-summary.pdf?sfvrsn=f6c51fc1_5"
+    },
+    {
+      "titolo": "Raccomandazione (UE) 2015/976 sul monitoraggio degli alcaloidi tropanici negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reco/2015/976/oj"
+    },
+    {
+      "titolo": "Reg. (UE) 2023/915 – tenori massimi di alcuni contaminanti negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

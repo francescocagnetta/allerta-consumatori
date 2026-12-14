@@ -1,0 +1,35 @@
+{
+  "id": "corpi-estranei",
+  "nome": "Corpi estranei",
+  "categoria": "corpo estraneo",
+  "sinonimi": [
+    "corp[oi] estrane",
+    "material[ei] estrane",
+    "frammenti? (di )?(vetro|metall|plastic|legno|oss[oa])",
+    "(pezzi|schegge|scaglie) di (vetro|metall|plastic|legno)",
+    "(parti|particelle|filamenti) (di )?metallic",
+    "presenza di (vetro|plastica|metallo)\\b",
+    "rischio fisico"
+  ],
+  "cos_e": "Materiali estranei finiti per errore nell'alimento, in particolare oggetti duri o taglienti come frammenti di vetro, metallo, plastica, legno od ossa.",
+  "dove_si_trova": "Possono entrare in qualsiasi fase, dalla produzione alla lavorazione, al trasporto e alla preparazione: ad esempio per la rottura di contenitori di vetro o di plastica, o per l'usura o la rottura di parti metalliche delle attrezzature.",
+  "effetti": "Gli oggetti duri o taglienti possono causare ferite o un rischio di soffocamento.",
+  "quando_rischio": "Il rischio riguarda chi consuma il prodotto contaminato. Le aziende sono tenute a proteggere gli alimenti dalla contaminazione; il Codex raccomanda manutenzione e ispezione delle attrezzature e, dove necessario, sistemi di rilevamento come metal detector o raggi X.",
+  "limite_legge": "Un alimento contaminato da materiale estraneo può essere considerato inadatto al consumo umano, quindi a rischio, e non può essere immesso sul mercato (Reg. CE 178/2002, art. 14).",
+  "fonti": [
+    {
+      "titolo": "FAO/OMS Codex Alimentarius – General Principles of Food Hygiene (CXC 1-1969)",
+      "url": "https://www.fao.org/3/cc6125en/cc6125en.pdf"
+    },
+    {
+      "titolo": "FAO – Food safety and quality: about food safety",
+      "url": "https://www.fao.org/food-safety/about/en"
+    },
+    {
+      "titolo": "Reg. (CE) 178/2002 – principi e requisiti generali della legislazione alimentare (art. 14, alimenti a rischio)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2002/178/oj"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "cadmio",
+  "nome": "Cadmio",
+  "categoria": "contaminante chimico",
+  "sinonimi": [
+    "cadmio",
+    "cadmium"
+  ],
+  "cos_e": "Metallo pesante presente in natura e diffuso anche da attività industriali e agricole; si accumula nelle piante e negli animali.",
+  "dove_si_trova": "Lo assumiamo soprattutto con cereali, verdure, frutta a guscio, legumi e patate. Livelli elevati si trovano anche in alghe, frutti di mare, funghi, cioccolato e integratori, che però si consumano in quantità minori.",
+  "effetti": "È tossico soprattutto per i reni e può causare demineralizzazione delle ossa. L'IARC lo classifica come cancerogeno per l'uomo.",
+  "quando_rischio": "Conta l'esposizione ripetuta nel tempo, perché il cadmio si accumula nell'organismo. Secondo l'EFSA bambini, vegetariani, fumatori e chi vive in zone molto contaminate possono arrivare fino al doppio della dose settimanale tollerabile: il rischio di effetti dannosi resta molto basso, ma l'EFSA raccomanda di ridurre l'esposizione.",
+  "limite_legge": "I limiti UE cambiano da alimento ad alimento: per esempio, nei cefalopodi (calamari, seppie, polpi) senza visceri il limite è 1,0 milligrammi per chilo di peso fresco (Reg. UE 2023/915).",
+  "fonti": [
+    {
+      "titolo": "EFSA – EFSA sets lower tolerable intake level for cadmium in food (2009)",
+      "url": "https://www.efsa.europa.eu/en/news/efsa-sets-lower-tolerable-intake-level-cadmium-food"
+    },
+    {
+      "titolo": "EFSA – Metals as contaminants in food",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "titolo": "Reg. (UE) 2023/915 – tenori massimi di alcuni contaminanti negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

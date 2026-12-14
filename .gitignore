@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+dati/
+.superpowers/
+golden/golden_da_compilare.csv
+golden/compila.html
+uscite/
+anteprime/
+config/segreti.env
+.worktrees/

@@ -1,0 +1,126 @@
+{
+  "id": "allergeni",
+  "nome": "Allergeni non dichiarati",
+  "categoria": "allergene",
+  "sinonimi": [
+    "allergen",
+    "(latte\\b(?! di (riso|soia|mandorl|cocco|avena))|lattosio|glutine|frumento|\\bgrano\\b(?! saraceno)|\\buov[ao]\\b|\\bsoia\\b|arachid|frutta a guscio|nocciol|mandorl|\\bnoc[ei]\\b(?! (moscata|di cocco))|anacard|pistacch|sesamo|senape|sedano|lupin|crostace|gamber|mollusch|\\bpesc[ei]\\b|solfit|anidride solforosa)[^.;]{0,60}non (risulta |e |sono |viene )?(dichiarat|indicat|riportat|segnalat|menzionat)",
+    "non (dichiarat|indicat|riportat)[aoei]? (la presenza )?(di |del |dello |della |dell'|dei |degli |delle |d')?(latte\\b(?! di (riso|soia|mandorl|cocco|avena))|lattosio|glutine|frumento|\\bgrano\\b(?! saraceno)|\\buov[ao]\\b|\\bsoia\\b|arachid|frutta a guscio|nocciol|mandorl|\\bnoc[ei]\\b(?! (moscata|di cocco))|anacard|pistacch|sesamo|senape|sedano|lupin|crostace|gamber|mollusch|\\bpesc[ei]\\b|solfit|anidride solforosa)",
+    "tracce (di|da) [^.;]{0,30}(latte\\b(?! di (riso|soia|mandorl|cocco|avena))|lattosio|glutine|frumento|\\bgrano\\b(?! saraceno)|\\buov[ao]\\b|\\bsoia\\b|arachid|frutta a guscio|nocciol|mandorl|\\bnoc[ei]\\b(?! (moscata|di cocco))|anacard|pistacch|sesamo|senape|sedano|lupin|crostace|gamber|mollusch|\\bpesc[ei]\\b|solfit|anidride solforosa)",
+    "presenza (non dichiarata )?(di |del |dello |della |dell'|dei |degli |delle |d')?(latte\\b(?! di (riso|soia|mandorl|cocco|avena))|lattosio|glutine|frumento|\\bgrano\\b(?! saraceno)|\\buov[ao]\\b|\\bsoia\\b|arachid|frutta a guscio|nocciol|mandorl|\\bnoc[ei]\\b(?! (moscata|di cocco))|anacard|pistacch|sesamo|senape|sedano|lupin|crostace|gamber|mollusch|\\bpesc[ei]\\b|solfit|anidride solforosa)"
+  ],
+  "allergeni": {
+    "cereali contenenti glutine": [
+      "glutine",
+      "frumento",
+      "\\bgrano\\b(?! saraceno)",
+      "\\borzo\\b",
+      "segale",
+      "\\bavena\\b",
+      "\\bfarro\\b",
+      "kamut",
+      "spelta"
+    ],
+    "crostacei": [
+      "crostace",
+      "gamber",
+      "scampi",
+      "aragost",
+      "astice",
+      "granchi",
+      "mazzancoll"
+    ],
+    "uova": [
+      "\\buov[ao]\\b",
+      "albume",
+      "tuorlo",
+      "ovoprodott"
+    ],
+    "pesce": [
+      "\\bpesc[ei]\\b",
+      "acciug",
+      "\\btonno\\b",
+      "merluzz",
+      "\\bsalmone\\b",
+      "sgombr",
+      "baccala"
+    ],
+    "arachidi": [
+      "arachid",
+      "noccioline"
+    ],
+    "soia": [
+      "\\bsoia\\b"
+    ],
+    "latte": [
+      "\\blatte\\b(?! di (riso|soia|mandorl|cocco|avena))",
+      "lattosio",
+      "proteine del latte",
+      "caseina",
+      "caseinat",
+      "latticini",
+      "lattoglobulin",
+      "lattoalbumin"
+    ],
+    "frutta a guscio": [
+      "frutta a guscio",
+      "nocciol[ae]\\b",
+      "mandorl",
+      "\\bnoc[ei]\\b(?! (moscata|di cocco))",
+      "anacard",
+      "pistacch",
+      "pecan",
+      "macadamia",
+      "noci del brasile"
+    ],
+    "sedano": [
+      "sedano"
+    ],
+    "senape": [
+      "senape"
+    ],
+    "sesamo": [
+      "sesamo",
+      "\\btahin"
+    ],
+    "anidride solforosa e solfiti": [
+      "solfit",
+      "anidride solforosa"
+    ],
+    "lupini": [
+      "lupin"
+    ],
+    "molluschi": [
+      "mollusch",
+      "\\bcozz[ae]\\b",
+      "vongol",
+      "ostric",
+      "calamar",
+      "\\bseppi[ae]\\b",
+      "\\bpolp[oi]\\b",
+      "\\bmitil",
+      "capesant"
+    ]
+  },
+  "cos_e": "Il prodotto contiene uno dei 14 allergeni che per legge vanno indicati in etichetta, ma l'etichetta non lo segnala correttamente. L'allergia alimentare è una reazione del sistema immunitario a determinati alimenti; l'intolleranza è una difficoltà a digerire alcune sostanze.",
+  "dove_si_trova": "Può riguardare qualsiasi alimento. Gli allergeni da dichiarare sono: cereali con glutine, crostacei, uova, pesce, arachidi, soia, latte (compreso il lattosio), frutta a guscio, sedano, senape, sesamo, anidride solforosa e solfiti (oltre 10 mg per chilo o per litro), lupini e molluschi.",
+  "effetti": "Nelle persone allergiche i sintomi possono essere lievi, come prurito o eruzioni cutanee, ma talvolta possono essere gravi (vomito, diarrea, difficoltà respiratorie) e, nei casi estremi, arrivare allo shock anafilattico. Nelle persone sensibili anche una quantità minima dell'ingrediente può scatenare la reazione.",
+  "quando_rischio": "Il rischio riguarda solo le persone allergiche o intolleranti all'allergene indicato nel richiamo, perché la reazione dipende dalla sensibilità a quello specifico ingrediente. Per loro è importante poter riconoscere gli allergeni in etichetta.",
+  "limite_legge": "Il Reg. UE 1169/2011 obbliga a indicare i 14 allergeni dell'Allegato II (art. 9), evidenziandoli nell'elenco degli ingredienti con un carattere diverso; senza elenco va usata la parola «contiene» seguita dall'allergene (art. 21). L'obbligo vale anche per gli alimenti non preimballati, come quelli sfusi o serviti nella ristorazione (art. 44).",
+  "fonti": [
+    {
+      "titolo": "Reg. (UE) n. 1169/2011 – Informazioni sugli alimenti ai consumatori (art. 9, 21, 44 e Allegato II)",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169"
+    },
+    {
+      "titolo": "EFSA – Allergeni alimentari (Safe2Eat)",
+      "url": "https://www.efsa.europa.eu/it/safe2eat/food-allergens"
+    },
+    {
+      "titolo": "Commissione europea – Allergies (Food Safety)",
+      "url": "https://food.ec.europa.eu/food-safety/campaign-2026/allergies_en"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

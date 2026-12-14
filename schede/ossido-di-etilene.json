@@ -1,0 +1,45 @@
+{
+  "id": "ossido-di-etilene",
+  "nome": "Ossido di etilene",
+  "categoria": "contaminante chimico",
+  "sinonimi": [
+    "ossido d.{0,3}etilene",
+    "etilene ?ossido",
+    "ethylene oxide",
+    "2 ?- ?cloro ?- ?etanolo",
+    "cloroetanolo"
+  ],
+  "cos_e": "Una sostanza chimica usata come pesticida e per sterilizzare: nell'UE non è approvata come pesticida e usarla per sterilizzare gli alimenti è illegale. Il 2-cloroetanolo è una sostanza che si forma soprattutto dall'ossido di etilene.",
+  "dove_si_trova": "È stato trovato, ad esempio, nei semi di sesamo e nell'additivo farina di semi di carrube (E410), usato in particolare nei gelati, e quindi nei prodotti fatti con questi ingredienti.",
+  "effetti": "L'Agenzia internazionale per la ricerca sul cancro (IARC) dell'OMS classifica l'ossido di etilene tra le sostanze cancerogene per l'uomo (gruppo 1). Per il 2-cloroetanolo, nel 2022 l'EFSA ha giudicato non conclusivi i dati sulla capacità di danneggiare il DNA.",
+  "quando_rischio": "Nel 2021, per i prodotti fatti con l'additivo E410 contaminato, Stati membri e Commissione UE hanno concluso che non si può definire un livello di esposizione sicuro per i consumatori: per questo vanno ritirati dal mercato e richiamati.",
+  "limite_legge": "I limiti UE cambiano a seconda dell'alimento e sono fissati al limite di quantificazione (somma di ossido di etilene e 2-cloroetanolo): per esempio 0,1 mg/kg nelle carrube e 0,05 mg/kg nei semi di sesamo (Reg. CE 396/2005, modificato dal Reg. UE 2015/868); per tutti gli additivi alimentari 0,1 mg/kg (Reg. UE 2022/1396).",
+  "fonti": [
+    {
+      "titolo": "Commissione europea – Riunioni dei coordinatori di crisi sull'ossido di etilene nell'additivo E410 (giugno-luglio 2021)",
+      "url": "https://food.ec.europa.eu/system/files/2021-07/rasff_ethylene-oxide-incident_e410_crisis-coord_sum.pdf"
+    },
+    {
+      "titolo": "Commissione europea – Riunione sull'ossido di etilene: aspetti normativi e tecnici (4 ottobre 2021)",
+      "url": "https://food.ec.europa.eu/system/files/2021-12/rasff_ethylene-oxide-incident_e410_crisis-coord_20211004_sum.pdf"
+    },
+    {
+      "titolo": "IARC (OMS) Monographs vol. 100F – Chemical Agents and Related Occupations (ossido di etilene, gruppo 1)",
+      "url": "https://publications.iarc.who.int/123"
+    },
+    {
+      "titolo": "EFSA – Statement on the BfR opinion regarding the toxicity of 2-chloroethanol (2022)",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/7147"
+    },
+    {
+      "titolo": "Reg. (UE) 2015/868 – Livelli massimi di residui, tra cui ossido di etilene (modifica del Reg. CE 396/2005)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2015/868/oj"
+    },
+    {
+      "titolo": "Reg. (UE) 2022/1396 – ossido di etilene negli additivi alimentari (modifica del Reg. UE 231/2012)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/1396/oj"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

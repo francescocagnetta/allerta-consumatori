@@ -1,0 +1,38 @@
+{
+  "id": "mercurio",
+  "nome": "Mercurio",
+  "categoria": "contaminante chimico",
+  "sinonimi": [
+    "mercurio",
+    "\\bmercury"
+  ],
+  "cos_e": "Metallo pesante che nell'ambiente viene trasformato da batteri in metilmercurio, una forma che si accumula nei pesci lungo la catena alimentare.",
+  "dove_si_trova": "Soprattutto pesci e frutti di mare; i livelli più alti si trovano nei grandi pesci predatori come pesce spada e tonno.",
+  "effetti": "Il metilmercurio è tossico soprattutto per il sistema nervoso e per il cervello in sviluppo. Il periodo più critico è la gravidanza, perché l'esposizione del feto è un pericolo per il nascituro.",
+  "quando_rischio": "Conta l'esposizione ripetuta nel tempo, perché il metilmercurio si accumula nell'organismo. I più vulnerabili sono le donne in gravidanza, che la pianificano o che allattano e i bambini piccoli: l'EFSA consiglia loro di variare le specie di pesce senza privilegiare i grandi predatori. Il pesce resta importante in una dieta sana: si limitano le specie con più mercurio, non si rinuncia al pesce.",
+  "limite_legge": "I limiti UE cambiano da specie a specie: 1,0 milligrammi per chilo di peso fresco per pesce spada, tonno e squali, 0,50 per la maggior parte degli altri pesci (mercurio totale, Reg. UE 2023/915).",
+  "fonti": [
+    {
+      "titolo": "EFSA – Mercury in fish: precautionary advice given to vulnerable groups (2004)",
+      "url": "https://www.efsa.europa.eu/en/press/news/040318"
+    },
+    {
+      "titolo": "EFSA – Metals as contaminants in food",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "titolo": "OMS – Mercury and health (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mercury-and-health"
+    },
+    {
+      "titolo": "Reg. (UE) 2023/915 – tenori massimi di alcuni contaminanti negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    },
+    {
+      "titolo": "EFSA – Fish: scenarios indicate benefits versus risks (2015)",
+      "url": "https://www.efsa.europa.eu/en/press/news/150122"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

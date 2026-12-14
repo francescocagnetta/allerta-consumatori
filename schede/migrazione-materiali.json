@@ -1,0 +1,35 @@
+{
+  "id": "migrazione-materiali",
+  "nome": "Migrazione da materiali a contatto con gli alimenti (MOCA)",
+  "categoria": "materiale a contatto",
+  "sinonimi": [
+    "migrazion",
+    "materiali e oggetti",
+    "materiali (destinati )?(a|al) contatto",
+    "a contatto con (gli |i )?alimenti",
+    "\\bmoca\\b",
+    "cession[ei] di",
+    "ammine aromatiche"
+  ],
+  "cos_e": "Il passaggio negli alimenti di sostanze chimiche presenti nei materiali e negli oggetti destinati a venire a contatto con cibi e bevande.",
+  "dove_si_trova": "Contenitori, imballaggi, utensili da cucina, posate e stoviglie, ma anche macchine da caffè e attrezzature per la produzione alimentare.",
+  "effetti": "Dipendono dalla sostanza che passa nell'alimento: l'EFSA valuta i possibili rischi per la salute in base ai dati di migrazione e di tossicità. Il Reg. CE 1935/2004 (art. 3) vieta che i materiali cedano sostanze in quantità tali da costituire un pericolo per la salute, modificare in modo inaccettabile la composizione del cibo o peggiorarne le caratteristiche (sapore, odore, aspetto).",
+  "quando_rischio": "Quando i materiali, nelle condizioni d'uso normali o prevedibili, cedono sostanze oltre i limiti di legge o comunque in quantità che possono costituire un pericolo.",
+  "limite_legge": "Per i materiali di plastica la migrazione globale non deve superare 10 mg per dm² di superficie a contatto (60 mg per chilo per quelli destinati agli alimenti per lattanti); per le sostanze autorizzate senza un limite specifico vale il limite generico di 60 mg per chilo di alimento (Reg. UE 10/2011, art. 11 e 12). Il Reg. CE 1935/2004 fissa i requisiti generali per tutti i materiali.",
+  "fonti": [
+    {
+      "titolo": "EFSA – Food contact materials",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/food-contact-materials"
+    },
+    {
+      "titolo": "Reg. (CE) 1935/2004 – Materiali e oggetti destinati a venire a contatto con i prodotti alimentari",
+      "url": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj"
+    },
+    {
+      "titolo": "Reg. (UE) 10/2011 – Materiali e oggetti di materia plastica destinati a venire a contatto con i prodotti alimentari",
+      "url": "https://eur-lex.europa.eu/eli/reg/2011/10/oj"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

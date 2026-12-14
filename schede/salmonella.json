@@ -1,0 +1,29 @@
+{
+  "id": "salmonella",
+  "nome": "Salmonella",
+  "categoria": "batterio",
+  "sinonimi": [
+    "salmonell"
+  ],
+  "cos_e": "Un batterio che causa la salmonellosi. Secondo l'ISS è il batterio più spesso isolato nelle infezioni trasmesse dagli alimenti.",
+  "dove_si_trova": "Soprattutto alimenti di origine animale: uova crude o poco cotte, carne e pollame poco cotti, latte crudo e derivati. Anche creme, gelato artigianale e frutta o verdura contaminate.",
+  "effetti": "Febbre, dolori addominali, nausea, vomito e diarrea, che compaiono di solito 12-36 ore dopo il consumo (da 6 a 72 ore) e durano alcuni giorni. Nella maggior parte dei casi la malattia ha un decorso benigno.",
+  "quando_rischio": "Sono più esposti bambini, anziani, donne in gravidanza e persone con difese immunitarie ridotte, per i quali la disidratazione può diventare seria. Una cottura accurata di carne, pollame e uova è tra le principali misure di prevenzione.",
+  "limite_legge": "Il Reg. CE 2073/2005 richiede che la Salmonella sia assente in 25 grammi in diversi alimenti, come la carne macinata e le preparazioni di carne destinate a essere consumate crude, i prodotti a base di carne da consumare crudi e i prodotti a base di uova.",
+  "fonti": [
+    {
+      "titolo": "OMS – Salmonella (non-typhoidal) (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)"
+    },
+    {
+      "titolo": "ISS EpiCentro – Salmonella",
+      "url": "https://www.epicentro.iss.it/salmonella/"
+    },
+    {
+      "titolo": "Reg. (CE) 2073/2005 sui criteri microbiologici, testo consolidato al 01/07/2026",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02005R2073-20260701"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

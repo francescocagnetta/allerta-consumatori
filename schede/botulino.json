@@ -1,0 +1,31 @@
+{
+  "id": "botulino",
+  "nome": "Clostridium botulinum (botulino)",
+  "categoria": "batterio",
+  "sinonimi": [
+    "botulin",
+    "botulis",
+    "clostridium botulinum"
+  ],
+  "cos_e": "Un batterio le cui spore sono diffuse nell'ambiente: in assenza di ossigeno e in alimenti poco acidi può produrre la tossina botulinica. Questa causa il botulismo, una malattia che colpisce il sistema nervoso.",
+  "dove_si_trova": "Conserve e semi-conserve poco acide, soprattutto se preparate in casa (ad esempio funghi sott'olio, olive nere in acqua, cime di rapa, tonno). Le conserve industriali sono generalmente sicure.",
+  "effetti": "Visione offuscata o doppia, palpebre cadenti, difficoltà a parlare e a deglutire, bocca secca; nei casi gravi la paralisi può compromettere la respirazione. È una malattia seria che richiede cure ospedaliere urgenti: se compaiono questi sintomi dopo aver consumato il prodotto, andare subito al pronto soccorso.",
+  "quando_rischio": "In Italia i sintomi compaiono in media 24-72 ore dopo il consumo, ma possono comparire da poche ore a oltre una settimana dopo. Gli alimenti sospetti non vanno assaggiati, perché anche quantità minime possono essere pericolose.",
+  "limite_legge": "Non esiste un limite UE specifico: un alimento contaminato è considerato «a rischio» e non può essere immesso sul mercato (Reg. CE 178/2002, art. 14).",
+  "fonti": [
+    {
+      "titolo": "OMS – Botulism (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/botulism"
+    },
+    {
+      "titolo": "ISS EpiCentro – Botulismo",
+      "url": "https://www.epicentro.iss.it/botulismo/"
+    },
+    {
+      "titolo": "Reg. (CE) 178/2002 – principi e requisiti generali della legislazione alimentare (art. 14, alimenti a rischio)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2002/178/oj"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

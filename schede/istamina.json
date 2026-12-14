@@ -1,0 +1,27 @@
+{
+  "id": "istamina",
+  "nome": "Istamina",
+  "categoria": "tossina naturale",
+  "sinonimi": [
+    "\\bistamin",
+    "\\bhistamin",
+    "sgombroid"
+  ],
+  "cos_e": "Sostanza che si forma nel pesce soprattutto per azione di batteri sull'istidina, un aminoacido dei muscoli. In quantità elevate causa la cosiddetta «sindrome sgombroide».",
+  "dove_si_trova": "Soprattutto pesci ricchi di istidina come tonno, sgombro, sardine, aringhe e acciughe, freschi, in scatola o trasformati.",
+  "effetti": "I sintomi, simili a una reazione allergica, compaiono poco dopo il pasto: arrossamento di viso e corpo, sensazione di calore, prurito, mal di testa e palpitazioni. Possono comparire anche vomito e diarrea.",
+  "quando_rischio": "Il rischio nasce quando il pesce non è tenuto al freddo: già sopra i 6 °C, e ancor più a temperatura ambiente, i batteri producono istamina. Né la cottura né la sterilizzazione in scatola eliminano quella già formata, e il colore del pesce non è un indicatore affidabile.",
+  "limite_legge": "Per i prodotti della pesca di specie ricche di istidina (come tonno, sgombro, sardine e acciughe) il Reg. CE 2073/2005 prevede 9 campioni: la media non deve superare 100 mg/kg, al massimo 2 possono essere tra 100 e 200 mg/kg e nessuno può superare 200 mg/kg. Per i prodotti maturati in salamoia, come le acciughe sotto sale, i limiti sono il doppio (media 200, massimo 400 mg/kg).",
+  "fonti": [
+    {
+      "titolo": "ISS EpiCentro – Intossicazione alimentare da istamina a seguito di consumo di pesce fresco e inscatolato (BEN, 2005)",
+      "url": "https://www.epicentro.iss.it/ben/2005/novembre/2"
+    },
+    {
+      "titolo": "Reg. (CE) 2073/2005 sui criteri microbiologici, testo consolidato al 01/07/2026",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02005R2073-20260701"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

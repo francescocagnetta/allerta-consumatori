@@ -1,0 +1,41 @@
+{
+  "id": "etichettatura",
+  "nome": "Errori di etichettatura",
+  "categoria": "etichettatura",
+  "sinonimi": [
+    "(errat[ao]|error[ei] (di|nell'|nella|in)|non corrett[ao]) ?etichett",
+    "etichett[^.;]{0,40}(errat|non corrett|mancant|illeggibil|non leggibil|non conform|incomplet|scambiat)",
+    "(difetto|scarsa|mancata|cattiva) (di |della )?leggibilit",
+    "illeggibil",
+    "\\btmc\\b[^.;]{0,20}(errat|mancant|illeggibil|non corrett)",
+    "(lista|elenco) (degli )?(ingredienti|allergeni)",
+    "errat[ao] indicazion",
+    "indicazion[ei] (errat|mancant|assent|non corrett)",
+    "scadenza[^.;]{0,30}(errat|mancant|assent|illeggibil|non leggibil|non corrett)",
+    "(errat|mancant|assenz)[^.;]{0,30}(data di scadenza|termine minimo)",
+    "denominazione (di vendita )?(errat|non corrett)",
+    "errore di stampa",
+    "informazioni (obbligatorie )?(errat|mancant|non corrett)"
+  ],
+  "cos_e": "Un errore nelle informazioni obbligatorie dell'etichetta, come denominazione, ingredienti, allergeni, data di scadenza o termine minimo di conservazione, o nome dell'operatore responsabile, che risultano errate, mancanti o poco leggibili.",
+  "dove_si_trova": "Riguarda soprattutto gli alimenti preimballati, per i quali la legge UE elenca le informazioni obbligatorie; per quelli sfusi va comunque indicata la presenza di allergeni.",
+  "effetti": "Le conseguenze dipendono dall'informazione sbagliata o mancante: dopo la data di scadenza («da consumarsi entro») un alimento è considerato a rischio, a differenza del termine minimo di conservazione («da consumarsi preferibilmente entro»); per chi è allergico anche una quantità minima dell'allergene può scatenare una reazione.",
+  "quando_rischio": "Il rischio riguarda soprattutto le persone allergiche o intolleranti, se un allergene non è indicato, e chi consuma alimenti molto deperibili senza poterne leggere la data di scadenza corretta. Se l'errore riguarda altre informazioni, come il peso o la denominazione, di norma non c'è un rischio per la salute.",
+  "limite_legge": "Il Reg. UE 1169/2011 elenca le indicazioni obbligatorie, tra cui ingredienti, allergeni e data di scadenza o termine minimo di conservazione (art. 9), e chiede che siano facilmente visibili, chiaramente leggibili ed eventualmente indelebili, con caratteri la cui altezza della x è di almeno 1,2 mm, 0,9 mm sulle confezioni più piccole di 80 cm² (art. 13).",
+  "fonti": [
+    {
+      "titolo": "Reg. (UE) n. 1169/2011 – Informazioni sugli alimenti ai consumatori (art. 9, 13, 24)",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169"
+    },
+    {
+      "titolo": "Commissione europea – Mandatory food information",
+      "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation/mandatory-food-information_en"
+    },
+    {
+      "titolo": "EFSA – Allergeni alimentari (Safe2Eat)",
+      "url": "https://www.efsa.europa.eu/it/safe2eat/food-allergens"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

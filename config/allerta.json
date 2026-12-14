@@ -1,0 +1,13 @@
+{
+  "canale": "@allertaconsumatori",
+  "chat_utente": null,
+  "silenzio_dalle": 22,
+  "silenzio_alle": 7,
+  "pausa_secondi": 5.0,
+  "ore_scarto": 24,
+  "giorni_max": 30,
+  "pubblica_dal": "2026-09-24",
+  "ai_endpoint": null,
+  "ai_deployment": "gpt-4.1-mini",
+  "telegram": true
+}

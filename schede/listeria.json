@@ -1,0 +1,33 @@
+{
+  "id": "listeria",
+  "nome": "Listeria monocytogenes",
+  "categoria": "batterio",
+  "sinonimi": [
+    "\\blisteri[a-z]*\\b(?! (spp|sp\\b|innocua|ivanovii|seeligeri|welshimeri|grayi))"
+  ],
+  "cos_e": "Un batterio diffuso nell'ambiente (suolo, acqua e vegetazione) che causa la listeriosi. A differenza di molti altri batteri resiste al freddo e può moltiplicarsi anche in frigorifero.",
+  "dove_si_trova": "Soprattutto alimenti pronti al consumo conservati a lungo in frigorifero: salumi e paté, formaggi a pasta molle o erborinati, pesce affumicato, verdure preconfezionate, latte non pastorizzato.",
+  "effetti": "Nelle persone sane di solito causa una gastroenterite con febbre che passa da sola. Nelle persone più fragili può causare forme invasive, rare ma gravi, come setticemia, meningite ed encefalite. In gravidanza può causare aborto, parto prematuro o infezione del neonato.",
+  "quando_rischio": "Sono più a rischio donne in gravidanza, neonati, anziani e persone con difese immunitarie ridotte. Nelle forme invasive i sintomi compaiono di solito dopo 1-2 settimane, ma anche fino a 70 giorni dal consumo. La cottura e la pastorizzazione eliminano il batterio.",
+  "limite_legge": "Negli alimenti pronti al consumo il limite UE è di 100 ufc/g (unità formanti colonia per grammo) durante la conservabilità; negli alimenti per lattanti e a fini medici speciali è richiesta l'assenza in 25 g. Dal 1° luglio 2026, negli alimenti in cui il batterio può crescere, l'assenza in 25 g vale per tutta la conservabilità se il produttore non dimostra che i 100 ufc/g non saranno superati (Reg. CE 2073/2005, modificato dal Reg. UE 2024/2895).",
+  "fonti": [
+    {
+      "titolo": "OMS – Listeriosis (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/listeriosis"
+    },
+    {
+      "titolo": "ISS EpiCentro – Listeriosi",
+      "url": "https://www.epicentro.iss.it/listeria/"
+    },
+    {
+      "titolo": "Reg. (CE) 2073/2005 sui criteri microbiologici, testo consolidato al 01/07/2026",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02005R2073-20260701"
+    },
+    {
+      "titolo": "Reg. (UE) 2024/2895 – modifica dei criteri per Listeria monocytogenes",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2895/oj"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "deterioramento",
+  "nome": "Deterioramento del prodotto",
+  "categoria": "qualità",
+  "sinonimi": [
+    "deteriorament",
+    "deteriorat",
+    "alterazion",
+    "\\balterat[oaie]\\b",
+    "rigonfi",
+    "bombat",
+    "bombag",
+    "putrefazion",
+    "decomposizion",
+    "(odor|sapor)[ei] (anomal|sgradevol|innatural|anormal|alterat)",
+    "rancid",
+    "ammuffit",
+    "fermentazion[ei] (anomal|indesiderat)",
+    "organolettic"
+  ],
+  "cos_e": "Un'alterazione dell'alimento causata da microrganismi, enzimi o fattori fisici come calore e luce, che può modificarne colore, odore, sapore o consistenza.",
+  "dove_si_trova": "Tutti gli alimenti possono deteriorarsi, più o meno in fretta a seconda della loro natura e di come sono conservati. Nelle confezioni chiuse, i microrganismi che producono gas possono deformare il contenitore.",
+  "effetti": "Il deterioramento rende l'alimento inadatto al consumo; non sempre è dovuto a microrganismi pericolosi, ma a occhio non è possibile escluderlo. Le linee guida ISS sulle conserve raccomandano, per precauzione, di non assaggiare né consumare un prodotto con contenitore rigonfio o con colore o odore anomali.",
+  "quando_rischio": "Il rischio è maggiore se il contenitore è rigonfio, perde liquido o il prodotto ha odore, colore o aspetto anomali.",
+  "limite_legge": "Non esiste un limite numerico: il Reg. CE 178/2002 (art. 14) vieta di immettere sul mercato alimenti «a rischio», compresi quelli inadatti al consumo umano per putrefazione, deterioramento o decomposizione.",
+  "fonti": [
+    {
+      "titolo": "ISS – Ministero della Salute, Linee guida per la corretta preparazione delle conserve alimentari in ambito domestico (2016)",
+      "url": "https://www.iss.it/documents/20126/2293568/LineeGuidaConserve_light.pdf/f76af27b-51bb-4675-158b-7433f66d07de?t=1575730710064"
+    },
+    {
+      "titolo": "Reg. (CE) n. 178/2002 – art. 14, Requisiti di sicurezza degli alimenti",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32002R0178"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

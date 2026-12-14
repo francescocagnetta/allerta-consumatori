@@ -1,0 +1,36 @@
+{
+  "id": "norovirus-epatite-a",
+  "nome": "Norovirus e virus dell'epatite A",
+  "categoria": "virus",
+  "sinonimi": [
+    "norovirus",
+    "epatite a\\b",
+    "\\bhav\\b",
+    "hepatitis a\\b"
+  ],
+  "cos_e": "Virus che si trasmettono per via oro-fecale, anche con acqua e cibi contaminati; il norovirus passa anche da persona a persona. Il norovirus è tra le cause più diffuse di gastroenterite acuta; il virus dell'epatite A (HAV) infetta il fegato.",
+  "dove_si_trova": "Soprattutto frutti di mare crudi (in particolare ostriche e altri molluschi), frutti di bosco, verdure fresche e insalate, acqua contaminata. In Italia un'epidemia di epatite A nel 2013 è stata collegata ai frutti di bosco surgelati.",
+  "effetti": "Il norovirus causa nausea, vomito, diarrea e crampi addominali, che compaiono 12-48 ore dopo il consumo; di solito si guarisce in 1-2 giorni. L'epatite A può dare febbre, malessere, nausea, dolori addominali e ittero: la fase acuta dura di solito 1-2 settimane, ma la convalescenza può richiedere settimane o mesi. Nei bambini è spesso senza sintomi e non diventa cronica.",
+  "quando_rischio": "La disidratazione da norovirus è più delicata soprattutto per i bambini, mentre l'epatite A è più grave nelle persone più avanti con l'età e può manifestarsi 15-50 giorni dopo il consumo. Il rischio riguarda i cibi crudi o poco cotti: nel 2013 il Ministero della Salute ha raccomandato di consumare i frutti di bosco surgelati solo dopo cottura a 100 °C per almeno 2 minuti.",
+  "limite_legge": "Non esiste un limite UE specifico per questi virus.",
+  "fonti": [
+    {
+      "titolo": "ISS EpiCentro – Norovirus",
+      "url": "https://www.epicentro.iss.it/norovirus/"
+    },
+    {
+      "titolo": "ISS EpiCentro – Epatite A",
+      "url": "https://www.epicentro.iss.it/epatite/epatite-a"
+    },
+    {
+      "titolo": "ISS EpiCentro – Epidemia di epatite A in Italia: la situazione al 30 settembre 2013",
+      "url": "https://www.epicentro.iss.it/epatite/Hav2013-30set"
+    },
+    {
+      "titolo": "OMS – Hepatitis A (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

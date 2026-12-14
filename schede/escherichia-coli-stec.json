@@ -1,0 +1,33 @@
+{
+  "id": "escherichia-coli-stec",
+  "nome": "Escherichia coli produttore di Shiga-tossine (STEC)",
+  "categoria": "batterio",
+  "sinonimi": [
+    "\\bstec\\b",
+    "\\bvtec\\b",
+    "shiga",
+    "verocitotoss",
+    "\\bo157\\b"
+  ],
+  "cos_e": "Ceppi del batterio Escherichia coli che producono tossine chiamate Shiga-tossine (per questo detti anche VTEC). La maggior parte degli E. coli è invece innocua.",
+  "dove_si_trova": "Carne poco cotta, soprattutto macinata, latte crudo e formaggi a latte crudo, verdure (come germogli e insalate) e acqua contaminate.",
+  "effetti": "Diarrea, spesso con sangue, forti dolori addominali e vomito, con febbre di solito lieve o assente; la maggior parte delle persone guarisce in circa 10 giorni. Fino al 10% dei casi, soprattutto nei bambini piccoli, sviluppa la sindrome emolitico-uremica (SEU), una complicanza seria che colpisce reni e sangue.",
+  "quando_rischio": "Sono più a rischio di forme gravi i bambini piccoli (soprattutto sotto i 5 anni) e gli anziani. Il batterio è distrutto da una cottura completa, con almeno 70 °C in tutte le parti dell'alimento.",
+  "limite_legge": "Per i germogli il Reg. CE 2073/2005 (modificato dal Reg. UE 209/2013) richiede l'assenza in 25 grammi dei sierogruppi STEC O157, O26, O111, O103, O145 e O104:H4.",
+  "fonti": [
+    {
+      "titolo": "OMS – E. coli (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/e-coli"
+    },
+    {
+      "titolo": "ISS EpiCentro – Sindrome emolitico-uremica",
+      "url": "https://www.epicentro.iss.it/seu/seu"
+    },
+    {
+      "titolo": "Reg. (UE) 209/2013 – criteri microbiologici per i germogli (modifica del Reg. CE 2073/2005)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2013/209/oj"
+    }
+  ],
+  "verificata_il": "2026-10-19",
+  "revisionata_da": "Francesco Cagnetta"
+}

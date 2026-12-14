@@ -1,0 +1,41 @@
+{
+  "id": "residui-antimicrobici",
+  "nome": "Residui di antimicrobici (farmaci veterinari)",
+  "categoria": "contaminante chimico",
+  "sinonimi": [
+    "antimicrobic",
+    "antibiotic",
+    "sostanze inibenti",
+    "(farmac|medicinal)[oie] (ad uso |per uso )?veterinar",
+    "sulfamid",
+    "tetraciclin",
+    "cloramfenicol",
+    "nitrofuran",
+    "penicillin"
+  ],
+  "cos_e": "Tracce di farmaci veterinari, come gli antibiotici, che possono restare negli alimenti ottenuti da animali trattati per prevenire o curare malattie.",
+  "dove_si_trova": "Alimenti di origine animale: carne, pesce, latte, uova e miele.",
+  "effetti": "Secondo la FAO i residui di farmaci veterinari possono rappresentare un rischio per chi consuma alimenti di origine animale. Per tutelare la salute, i limiti di legge sono fissati tenendo conto dei loro rischi tossicologici e dei loro effetti microbiologici e farmacologici.",
+  "quando_rischio": "Gli Stati UE controllano gli alimenti per scoprire l'uso illecito o scorretto dei farmaci veterinari: il rischio riguarda i prodotti che superano il limite massimo di residui (LMR) o che contengono sostanze vietate. Secondo l'EFSA i campioni non conformi sono pochi: lo 0,13% nel 2024 (629 su 493.664).",
+  "limite_legge": "I limiti massimi di residui (LMR) sono fissati per sostanza, specie animale e alimento dal Reg. UE 37/2010: ad esempio 4 microgrammi per chilo di benzilpenicillina nel latte. Alcune sostanze, come cloramfenicolo e nitrofurani, sono vietate negli animali da produzione alimentare.",
+  "fonti": [
+    {
+      "titolo": "Reg. (UE) 37/2010 – Sostanze farmacologicamente attive e limiti massimi di residui negli alimenti di origine animale",
+      "url": "https://eur-lex.europa.eu/eli/reg/2010/37/oj"
+    },
+    {
+      "titolo": "Reg. (CE) 470/2009 – Procedure per la determinazione dei limiti di residui di sostanze farmacologicamente attive",
+      "url": "https://eur-lex.europa.eu/eli/reg/2009/470/oj"
+    },
+    {
+      "titolo": "EFSA – Veterinary drug residues in food: what's the latest in the EU (2026)",
+      "url": "https://www.efsa.europa.eu/en/news/veterinary-drug-residues-food-whats-latest-eu"
+    },
+    {
+      "titolo": "FAO – JECFA Toolbox for Veterinary Drug Residues Risk Assessment: introduzione",
+      "url": "https://www.fao.org/jefca-toolbox-veterinary-drugs-assessment/toolbox/section-0.-introduction/en"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}

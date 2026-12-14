@@ -1,0 +1,211 @@
+{
+ "Difetto di leggibilità della scadenza stampata nell'imballo interno": {
+  "schede": [
+   "etichettatura"
+  ],
+  "allergeni": []
+ },
+ "ELEVATI LIVELLI DI MERCURIO": {
+  "schede": [
+   "mercurio"
+  ],
+  "allergeni": []
+ },
+ "Errata etichettatura del prodotto. Il prodotto “Tramezzino COOP Gamberetti 140g” è stato erroneamente confezionato ed etichettato come “Tramezzino COOP Prosciutto cotto 150g”. Presenza allergene CROSTACEI.": {
+  "schede": [
+   "etichettatura",
+   "allergeni"
+  ],
+  "allergeni": [
+   "crostacei"
+  ]
+ },
+ "INDICAZIONE DELL'OSA, LISTA INGREDIENTI E LISTA ALLERGENI ERRATA": {
+  "schede": [
+   "etichettatura",
+   "allergeni"
+  ],
+  "allergeni": []
+ },
+ "Livelli di ocratossina A sopra i limiti consentiti": {
+  "schede": [
+   "ocratossina-a"
+  ],
+  "allergeni": []
+ },
+ "POSSIBILE PRESENZA ISTAMINA": {
+  "schede": [
+   "istamina"
+  ],
+  "allergeni": []
+ },
+ "PRESENZA DI ALCALOIDI TROPANICI IN CONCENTRAZIONE SUPERIORE AI LIMITI DI LEGGE": {
+  "schede": [
+   "alcaloidi-tropanici"
+  ],
+  "allergeni": []
+ },
+ "PRESENZA DI CADMIO OLTRE I LIMITI PREVISTI DALLA NORMATIVA VIGENTE": {
+  "schede": [
+   "cadmio"
+  ],
+  "allergeni": []
+ },
+ "PRESENZA DI SALMONELLA SPP": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "PRESENZA SALMONELLA SPP": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "PRESUNTA CONTAMINAZIONE DA CORPO ESTRANEO": {
+  "schede": [
+   "corpi-estranei"
+  ],
+  "allergeni": []
+ },
+ "Possibile presenza di Corpi Estranei metallici": {
+  "schede": [
+   "corpi-estranei"
+  ],
+  "allergeni": []
+ },
+ "Presenza di Escherichia coli STEC": {
+  "schede": [
+   "escherichia-coli-stec"
+  ],
+  "allergeni": []
+ },
+ "Presenza di LISTERIA MONOCYTOGENES": {
+  "schede": [
+   "listeria"
+  ],
+  "allergeni": []
+ },
+ "Presenza di STEC con gene EAE": {
+  "schede": [
+   "escherichia-coli-stec"
+  ],
+  "allergeni": []
+ },
+ "Presenza di Salmonella spp.": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "Prodotto non conforme. Sostanze antimicrobiche": {
+  "schede": [
+   "residui-antimicrobici"
+  ],
+  "allergeni": []
+ },
+ "Riscontrate tracce di proteine del latte non dichiarate.": {
+  "schede": [
+   "allergeni"
+  ],
+  "allergeni": [
+   "latte"
+  ]
+ },
+ "Si comunica il richiamo precauzionale del prodotto ZUPPA TOSCANA 500 G a causa di un errore di etichettatura.Per una svista in fase di confezionamento, il prodotto MINESTRONE 600 G è stato confezionato con l'etichetta della ZUPPA TOSCANA. Di conseguenza, la presenza dell'allergene SEDANO non risulta indicata sull'etichetta apposta.": {
+  "schede": [
+   "etichettatura",
+   "allergeni"
+  ],
+  "allergeni": [
+   "sedano"
+  ]
+ },
+ "per sospetto deterioramento del prodotto": {
+  "schede": [
+   "deterioramento"
+  ],
+  "allergeni": []
+ },
+ "possibile presenza di Salmonella": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "presenza di Listeria monocytogenes": {
+  "schede": [
+   "listeria"
+  ],
+  "allergeni": []
+ },
+ "Richiamo MOZZARELLA SENZA LATTOSIO per presenza di Listeria monocytogenes": {
+  "schede": [
+   "listeria"
+  ],
+  "allergeni": []
+ },
+ "PASTA SENZA GLUTINE: possibile presenza di corpi estranei": {
+  "schede": [
+   "corpi-estranei"
+  ],
+  "allergeni": []
+ },
+ "Presenza di Listeria monocytogenes nel lotto riportato in etichetta": {
+  "schede": [
+   "listeria"
+  ],
+  "allergeni": []
+ },
+ "Presenza di Salmonella spp. nel lotto con TMC 31/12/2026": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "Presenza di sesamo non dichiarato in etichetta; nuova confezione": {
+  "schede": [
+   "allergeni"
+  ],
+  "allergeni": [
+   "sesamo"
+  ]
+ },
+ "Cioccolato al latte di riso: tracce di soia non dichiarate": {
+  "schede": [
+   "allergeni"
+  ],
+  "allergeni": [
+   "soia"
+  ]
+ },
+ "Tracce di soia non dichiarate in farina di grano saraceno": {
+  "schede": [
+   "allergeni"
+  ],
+  "allergeni": [
+   "soia"
+  ]
+ },
+ "Dolci per intolleranti: presenza di Salmonella": {
+  "schede": [
+   "salmonella"
+  ],
+  "allergeni": []
+ },
+ "Presenza di Listeria spp.": {
+  "schede": [],
+  "allergeni": []
+ },
+ "Presenza di Listeria innocua nel prodotto": {
+  "schede": [],
+  "allergeni": []
+ },
+ "Presenza di Listeria": {
+  "schede": [
+   "listeria"
+  ],
+  "allergeni": []
+ }
+}

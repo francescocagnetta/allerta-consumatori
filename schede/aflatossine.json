@@ -1,0 +1,34 @@
+{
+  "id": "aflatossine",
+  "nome": "Aflatossine",
+  "categoria": "micotossina",
+  "sinonimi": [
+    "aflatossin",
+    "aflatoxin"
+  ],
+  "cos_e": "Micotossine prodotte da alcune muffe del genere Aspergillus (A. flavus e A. parasiticus), che si sviluppano soprattutto in climi caldi e umidi.",
+  "dove_si_trova": "Arachidi e frutta a guscio, mais, riso, fichi secchi e altra frutta essiccata, spezie e cacao. L'aflatossina M1 può essere presente nel latte di animali nutriti con mangimi contaminati.",
+  "effetti": "Sono genotossiche e l'aflatossina B1 può causare tumore al fegato nell'uomo. Dosi elevate possono provocare un'intossicazione acuta che danneggia il fegato: è un evento raro, legato a contaminazioni molto elevate.",
+  "quando_rischio": "Conta soprattutto l'esposizione ripetuta nel tempo: l'EFSA (2020) ha concluso che i livelli di esposizione in Europa destano preoccupazione per la salute. L'OMS consiglia di scartare cereali in chicchi, fichi secchi e frutta a guscio che appaiono ammuffiti, scoloriti o raggrinziti; le aflatossine però non si vedono e resistono alla lavorazione, quindi un prodotto richiamato va restituito anche se sembra normale.",
+  "limite_legge": "I limiti UE cambiano da alimento ad alimento: per esempio, per cereali e derivati e per arachidi e frutta a guscio venduti al consumatore 2 microgrammi per chilo di aflatossina B1 e 4 per la somma delle aflatossine; per mandorle e pistacchi 8 e 10, per i fichi secchi 6 e 10; nel latte 0,050 microgrammi per chilo di aflatossina M1 (Reg. UE 2023/915).",
+  "fonti": [
+    {
+      "titolo": "EFSA – Aflatoxins in food",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/aflatoxins-food"
+    },
+    {
+      "titolo": "EFSA – Risk assessment of aflatoxins in food (2020)",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/6040"
+    },
+    {
+      "titolo": "OMS – Mycotoxins (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mycotoxins"
+    },
+    {
+      "titolo": "Reg. (UE) 2023/915 – tenori massimi di alcuni contaminanti negli alimenti",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj"
+    }
+  ],
+  "verificata_il": "2026-10-20",
+  "revisionata_da": "Francesco Cagnetta"
+}
