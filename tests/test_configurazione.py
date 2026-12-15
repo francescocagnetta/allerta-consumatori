@@ -1,3 +1,5 @@
+import pytest
+
 from allerta.configurazione import Config, carica_config, carica_segreti, salva_config
 
 
@@ -64,3 +66,15 @@ def test_segreti_il_file_vince(tmp_path):
     p = tmp_path / "segreti.env"
     p.write_text("TELEGRAM_TOKEN=dal-file\n", encoding="utf-8")
     assert carica_segreti(p, {"TELEGRAM_TOKEN": "da-ambiente"}) == {"TELEGRAM_TOKEN": "dal-file"}
+
+
+def test_chat_admin_da_ambiente_vince_sul_file(tmp_path):
+    p = tmp_path / "allerta.json"
+    salva_config(Config(chat_utente=1), p)
+    assert carica_config(p, {"ALLERTA_TELEGRAM_ADMIN_CHAT": "108"}).chat_utente == 108
+    assert carica_config(p, {"ALLERTA_TELEGRAM_ADMIN_CHAT": "-1001"}).chat_utente == -1001
+
+
+def test_chat_admin_non_numerica_e_un_errore(tmp_path):
+    with pytest.raises(ValueError, match="ALLERTA_TELEGRAM_ADMIN_CHAT"):
+        carica_config(tmp_path / "manca.json", {"ALLERTA_TELEGRAM_ADMIN_CHAT": "@utente"})

@@ -378,6 +378,21 @@ def test_giro_con_telegram_spento_salta_telegram(telegram_finto, monkeypatch, ca
     assert telegram_finto.chiamate == [] and telegram_finto.offsets == []
 
 
+def test_giro_esce_con_1_senza_chat_admin(telegram_finto, generazione, monkeypatch, capsys):
+    import allerta.cli
+    from allerta.cli import main
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=None, pausa_secondi=0, giorni_max=100000), generazione / "config" / "allerta.json")
+    for passo in ("_cmd_prepara", "_cmd_estrai", "_cmd_genera"):
+        monkeypatch.setattr(allerta.cli, passo, lambda args: 0)
+    assert main(["giro"]) == 1
+    assert "chat dell'amministratore" in capsys.readouterr().out
+    # con Telegram spento la chat non serve: il giro non fallisce per questo motivo
+    monkeypatch.setenv("ALLERTA_TELEGRAM", "off")
+    assert main(["giro"]) == 0
+    assert "chat dell'amministratore" not in capsys.readouterr().out
+
+
 def test_giro_con_telegram_spento_non_avvisa_dei_fallimenti(telegram_finto, monkeypatch):
     import allerta.cli
     from allerta.cli import main

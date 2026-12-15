@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Without -Create it only shows what would change: it creates nothing and does not read the secrets (placeholders
-  are passed instead). With -Create it reads TELEGRAM_TOKEN from config/segreti.env and the GitHub Container Registry
+  are passed instead). With -Create it reads TELEGRAM_TOKEN and TELEGRAM_ADMIN_CHAT from config/segreti.env and the GitHub Container Registry
   token from "gh auth token", and starts the creation: only with the owner's consent. Secrets are never printed: they
   travel in a temporary parameters file that is deleted at the end.
 
@@ -45,11 +45,16 @@ if (-not $Telegram) {
 }
 
 $telegramToken = 'placeholder'
+$telegramAdminChat = 'placeholder'
 $ghcrToken = 'placeholder'
 if ($Create) {
     if (-not (Test-Path -LiteralPath $SecretsFile)) { throw "$SecretsFile is missing" }
     $telegramToken = (Read-Secrets $SecretsFile)['TELEGRAM_TOKEN']
     if (-not $telegramToken) { throw "in $SecretsFile the key TELEGRAM_TOKEN is missing or empty" }
+    $telegramAdminChat = (Read-Secrets $SecretsFile)['TELEGRAM_ADMIN_CHAT']
+    if ($telegramAdminChat -notmatch '^-?\d+$') {
+        throw "in $SecretsFile the key TELEGRAM_ADMIN_CHAT is missing or not an integer"
+    }
     $ghcrToken = (gh auth token).Trim()
     if ($LASTEXITCODE -ne 0 -or -not $ghcrToken) { throw 'gh auth token did not return a token' }
 }
@@ -64,6 +69,7 @@ $document = [ordered]@{
         ghcrUser      = @{ value = $GhcrUser }
         ghcrToken     = @{ value = $ghcrToken }
         telegramToken = @{ value = $telegramToken }
+        telegramAdminChat = @{ value = $telegramAdminChat }
         telegramMode  = @{ value = $Telegram }
     }
 }

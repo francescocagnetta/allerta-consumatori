@@ -527,6 +527,10 @@ def _giro() -> int:
     if not cfg.telegram:                       # ALLERTA_TELEGRAM=off: mai parlare con Telegram
         print("Telegram spento: passo saltato")
         return 1 if len(falliti) == len(passi) or allarme_scarico else 0   # senza Telegram resta l'esito del lavoro
+    if cfg.chat_utente is None:                # senza la chat i controlli e gli avvisi non arrivano a nessuno
+        print("ERRORE: manca la chat dell'amministratore (ALLERTA_TELEGRAM_ADMIN_CHAT su Azure, "
+              "oppure 'allerta telegram collega' in locale)")
+        return 1
     try:
         cfg_t, api = _telegram_pronto()
         if api is None:

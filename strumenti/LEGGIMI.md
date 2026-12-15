@@ -2,10 +2,11 @@
 
 ## Chiave del bot
 
-Crea `config/segreti.env` (escluso da git) con una sola riga:
+Crea `config/segreti.env` (escluso da git) con questa riga (e, per il deploy su Azure, anche la seconda):
 
 ```
 TELEGRAM_TOKEN=<la chiave data da @BotFather>
+TELEGRAM_ADMIN_CHAT=<numero della chat dell'amministratore, serve per il deploy su Azure>
 ```
 
 Non incollare mai la chiave in chat, nei messaggi o nei file versionati. Su Azure la chiave arriva ai lavori come
@@ -17,6 +18,7 @@ segreto di Container Apps (variabile `TELEGRAM_TOKEN`), non da file.
 2. Dal progetto: `.venv\Scripts\python -m allerta.cli telegram collega --utente <tuo username>`.
 
 La chat viene salvata in `config/allerta.json` (`chat_utente`): solo da lì si accettano Conferma e Scarta.
+La chat dell'amministratore si dà con `ALLERTA_TELEGRAM_ADMIN_CHAT` (su Azure dal segreto) o con `allerta telegram collega` in locale; l'ambiente vince sul file. Senza chat, con Telegram acceso, il giro esce con errore.
 
 ## Comandi
 

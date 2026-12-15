@@ -37,6 +37,11 @@ def _da_ambiente(cfg: Config, ambiente: Mapping[str, str]) -> Config:
         if ambiente["ALLERTA_TELEGRAM"] not in _SI_NO:
             raise ValueError(f"ALLERTA_TELEGRAM deve essere on oppure off: {ambiente['ALLERTA_TELEGRAM']!r}")
         cfg.telegram = _SI_NO[ambiente["ALLERTA_TELEGRAM"]]
+    if "ALLERTA_TELEGRAM_ADMIN_CHAT" in ambiente:      # su Azure: segreto dei lavori; vince sul file
+        try:
+            cfg.chat_utente = int(ambiente["ALLERTA_TELEGRAM_ADMIN_CHAT"])
+        except ValueError:
+            raise ValueError("ALLERTA_TELEGRAM_ADMIN_CHAT deve essere un numero intero (anche negativo)") from None
     return cfg
 
 
