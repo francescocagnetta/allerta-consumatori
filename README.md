@@ -69,7 +69,8 @@ python -m venv .venv
 ```
 
 Configurazione: [`config/allerta.json`](config/allerta.json) (non segreta) e `config/segreti.env` (esclusa da git) con
-`TELEGRAM_TOKEN=...`. Per collegare la tua chat al bot: `allerta telegram collega`.
+`TELEGRAM_TOKEN=...`. La chat dell'amministratore (dove arrivano controlli e allarmi) si collega in locale con
+`allerta telegram collega`; su Azure arriva dal segreto dei lavori come `ALLERTA_TELEGRAM_ADMIN_CHAT`.
 
 - **Telegram:** chiave del bot e collegamento della chat in [`strumenti/LEGGIMI.md`](strumenti/LEGGIMI.md).
 - **Azure:** Bicep e script in [`infra/`](infra/) (Container Apps Jobs a consumo, Azure Files, Azure OpenAI);

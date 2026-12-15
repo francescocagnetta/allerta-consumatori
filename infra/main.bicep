@@ -25,6 +25,10 @@ param ghcrToken string
 @description('Telegram bot token.')
 param telegramToken string
 
+@secure()
+@description('Telegram chat id of the administrator (an integer, possibly negative): where checks and alerts are sent.')
+param telegramAdminChat string
+
 @allowed(['off', 'on'])
 @description('Telegram on Azure: "off": Azure never talks to Telegram; "on": the jobs publish and read the button taps.')
 param telegramMode string = 'off'
@@ -60,6 +64,7 @@ module resources 'resources.bicep' = {
     ghcrUser: ghcrUser
     ghcrToken: ghcrToken
     telegramToken: telegramToken
+    telegramAdminChat: telegramAdminChat
     telegramMode: telegramMode
     tokensAlertPerDay: tokensAlertPerDay
   }

@@ -11,6 +11,8 @@ param ghcrUser string
 param ghcrToken string
 @secure()
 param telegramToken string
+@secure()
+param telegramAdminChat string
 @allowed(['off', 'on'])
 param telegramMode string
 param tokensAlertPerDay int
@@ -188,9 +190,11 @@ var jobEnv = [
   { name: 'AZURE_CLIENT_ID', value: identity.properties.clientId }
   { name: 'TZ', value: 'Europe/Rome' }
   { name: 'TELEGRAM_TOKEN', secretRef: 'telegram-token' }
+  { name: 'ALLERTA_TELEGRAM_ADMIN_CHAT', secretRef: 'telegram-admin-chat' }
 ]
 var jobSecrets = [
   { name: 'telegram-token', value: telegramToken }
+  { name: 'telegram-admin-chat', value: telegramAdminChat }
   { name: 'ghcr-token', value: ghcrToken }
 ]
 var jobRegistries = [
