@@ -1,0 +1,39 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]" playwright==1.64.0
+
+      - name: Chromium
+        run: python -m playwright install --with-deps chromium
+
+      # Same fonts as the Dockerfile: the cards are measured and drawn with them.
+      - name: Fonts
+        run: |
+          sudo apt-get install -y --no-install-recommends fontconfig
+          sudo cp -r fonts/selawik /usr/share/fonts/truetype/selawik
+          sudo cp -r fonts/inconsolata /usr/share/fonts/truetype/inconsolata
+          sudo cp fonts/50-segoe-ui-selawik.conf /etc/fonts/conf.d/50-segoe-ui-selawik.conf
+          sudo fc-cache -f
+
+      - name: Tests
+        run: python -m pytest -q
