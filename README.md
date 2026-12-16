@@ -1,5 +1,7 @@
 # Allerta Consumatori
 
+[![test](https://github.com/francescocagnetta/allerta-consumatori/actions/workflows/test.yml/badge.svg)](https://github.com/francescocagnetta/allerta-consumatori/actions/workflows/test.yml)
+
 *[English below](#english)*
 
 Pubblica in automatico, entro poche ore, ogni **richiamo alimentare** diffuso dal Ministero della Salute, con i dati
