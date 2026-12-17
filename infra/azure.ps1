@@ -10,12 +10,14 @@
 
   -Telegram is mandatory with -Create ("off": Azure never talks to Telegram; "on": the jobs publish and read the button taps):
   a redeploy must never turn the channel off, or on, by omission. Without -Create the preview uses "off".
-  -Dataset on|off (default off) switches the open dataset published by the run job: with -Create -Dataset on it also reads
-  ALLERTA_DATASET_TOKEN (fine-grained GitHub token for the dataset repository) from config/segreti.env and stops with an error if it is missing.
+  -Dataset is mandatory with -Create, like -Telegram ("off": the run job never publishes the dataset; "on": it publishes it
+  and -Create also reads ALLERTA_DATASET_TOKEN, the fine-grained GitHub token for the dataset repository, from config/segreti.env
+  and stops with an error if it is missing): a redeploy must never turn the dataset off, or on, by omission. Without -Create
+  the preview uses "off" and a placeholder token.
   The subscription is always passed: the CLI default may be a different one.
 
 .EXAMPLE
-  pwsh infra/azure.ps1 -Subscription <id> -Email <address> -Image ghcr.io/francescocagnetta/allerta:<tag> -GhcrUser fcagnetta -Telegram off -Create
+  pwsh infra/azure.ps1 -Subscription <id> -Email <address> -Image ghcr.io/francescocagnetta/allerta:<tag> -GhcrUser fcagnetta -Telegram off -Dataset off -Create
 
 .EXAMPLE
   pwsh infra/azure.ps1 -Subscription <id> -Email <address> -Image ghcr.io/francescocagnetta/allerta:<tag> -GhcrUser fcagnetta -Telegram on -Dataset on -Create
@@ -26,7 +28,7 @@ param(
     [Parameter(Mandatory)][string]$Image,
     [Parameter(Mandatory)][string]$GhcrUser,
     [ValidateSet('off', 'on')][string]$Telegram,
-    [ValidateSet('off', 'on')][string]$Dataset = 'off',
+    [ValidateSet('off', 'on')][string]$Dataset,
     [string]$Region = 'italynorth',
     [string]$SecretsFile = '',
     [switch]$Create
@@ -48,6 +50,10 @@ if ($Image.EndsWith(':latest')) { throw 'the image must have an explicit tag, no
 if (-not $Telegram) {
     if ($Create) { throw 'give -Telegram off or -Telegram on: a redeploy must not change the channel by omission' }
     $Telegram = 'off'
+}
+if (-not $Dataset) {
+    if ($Create) { throw 'give -Dataset off or -Dataset on: a redeploy must not change the dataset by omission' }
+    $Dataset = 'off'
 }
 
 $telegramToken = 'placeholder'

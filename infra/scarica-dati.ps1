@@ -7,7 +7,7 @@
   Never while a run is writing: it takes dati/giro.lock on the PC and giro.lock on the "data" share (exits if a run
   holds either), so the downloaded archive is consistent (every writer and reader on Azure takes that lock). The
   current dati/allerta.db is kept as dati/allerta.db.prima-ritorno-<date> before being replaced. The storage key is
-  read here and never printed. Run it after "azure.ps1 … -Telegram off -Create".
+  read here and never printed. Run it after "azure.ps1 … -Telegram off -Dataset off -Create".
 
 .EXAMPLE
   pwsh infra/scarica-dati.ps1 -Subscription <id>

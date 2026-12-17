@@ -28,8 +28,8 @@ Mettilo in `config/segreti.env` (escluso da git) con questa riga:
 ALLERTA_DATASET_TOKEN=<il token a grana fine>
 ```
 
-Su Azure si accende con `infra/azure.ps1 -Dataset on` (con `-Create` legge il token da quel file; il segreto
-`dataset-token` va solo al lavoro del giro). Non incollare mai il token in chat, nei messaggi o nei file versionati.
+Su Azure si accende con `infra/azure.ps1 -Dataset on` (con `-Create` `-Dataset off|on` è obbligatorio, come `-Telegram`,
+e con `on` legge il token da quel file; il segreto `dataset-token` va solo al lavoro del giro). Non incollare mai il token in chat, nei messaggi o nei file versionati.
 
 ## Collegare la tua chat
 
