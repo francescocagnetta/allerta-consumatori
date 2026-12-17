@@ -21,10 +21,15 @@ class ArchiveEntry:
     data_pubblicazione: date
     motivo_categoria: str
     pdf_urls: tuple[str, ...]
+    percorso: str = ""  # alias della pagina senza la / finale, es. "/it/avvisi/..."; "" nelle righe vecchie
 
     @property
     def is_revoca(self) -> bool:
         return "revoca" in self.motivo_categoria.lower()  # anche "Altro motivo di revoca"
+
+    @property
+    def url_pagina(self) -> str:
+        return "https://www.salute.gov.it/new" + self.percorso if self.percorso else ""
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -36,7 +41,8 @@ class ArchiveEntry:
     def from_dict(cls, d: dict) -> ArchiveEntry:
         return cls(id=d["id"], slug=d["slug"], titolo=d["titolo"], marca=d["marca"],
                    data_pubblicazione=date.fromisoformat(d["data_pubblicazione"]),
-                   motivo_categoria=d["motivo_categoria"], pdf_urls=tuple(d["pdf_urls"]))
+                   motivo_categoria=d["motivo_categoria"], pdf_urls=tuple(d["pdf_urls"]),
+                   percorso=d.get("percorso", ""))
 
 
 @dataclass(frozen=True)

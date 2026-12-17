@@ -74,3 +74,12 @@ def test_unisci_prende_tipo_pdf_da_un_avviso_letto():
     vuoto = replace(_r(("b",), []), pdf_kind="assente", tipo_avviso="sconosciuto", incompleto=True)
     r = unisci([vuoto, _r(("a",), ["L1"])])
     assert r.pdf_kind == "text" and r.tipo_avviso == "richiamo"
+
+
+def test_parse_nodes_tiene_il_percorso():
+    node = _node("a", "Richiamo X", "09/10/2026")
+    node["path"]["alias"] = "/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/richiamo-x/"
+    e = parse_nodes([node])[0]
+    assert e.percorso == "/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/richiamo-x"
+    assert e.slug == "richiamo-x"
+    assert e.url_pagina == "https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/richiamo-x"

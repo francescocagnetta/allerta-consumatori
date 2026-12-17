@@ -40,3 +40,19 @@ def test_chiave_e_to_dict():
     assert d["lotti"] == [{"valore": "L1", "stato": "verificato"}]
     assert d["data_pubblicazione"] == "2026-10-01"
     assert d["pronto"] is True
+
+
+def test_from_dict_senza_percorso():
+    d = _entry().to_dict()
+    d.pop("percorso", None)
+    e = ArchiveEntry.from_dict(d)
+    assert e.percorso == ""
+    assert e.url_pagina == ""
+
+
+def test_roundtrip_con_percorso():
+    e = ArchiveEntry(id="x1", slug="caffe", titolo="Caffè", marca="Bialetti",
+                     data_pubblicazione=date(2026, 10, 13), motivo_categoria="Richiamo",
+                     pdf_urls=("/sites/a.pdf",), percorso="/it/avvisi/caffe")
+    assert ArchiveEntry.from_dict(e.to_dict()) == e
+    assert e.url_pagina == "https://www.salute.gov.it/new/it/avvisi/caffe"

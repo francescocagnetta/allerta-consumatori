@@ -23,12 +23,13 @@ def parse_nodes(nodes: list[dict]) -> list[ArchiveEntry]:
         rel = n.get("relationships") or {}
         files = rel.get("field_file_allegato") or []
         try:
-            id_, slug = n["id"], n["path"]["alias"].rstrip("/").rsplit("/", 1)[-1]
+            id_, percorso = n["id"], n["path"]["alias"].rstrip("/")
+            slug = percorso.rsplit("/", 1)[-1]
         except (KeyError, TypeError, AttributeError):
             log.warning("nodo d'archivio senza id o percorso, saltato: %r", n.get("title"))
             continue
         out.append(ArchiveEntry(
-            id=id_, slug=slug,
+            id=id_, slug=slug, percorso=percorso,
             titolo=(n.get("title") or "").strip(), marca=(n.get("field_marca") or "").strip(),
             data_pubblicazione=data,
             motivo_categoria=(rel.get("field_motivo_segnalazione") or {}).get("name") or "",
