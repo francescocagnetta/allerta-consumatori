@@ -785,3 +785,4 @@ def test_giro_rete_giu_a_meta_pubblicazione_non_duplica(telegram_finto, generazi
     assert len(segnati) == 1                                       # forse uscito: non si ripubblica
     assert main(["giro"]) == 0
     assert telegram_finto.tipo("album") == []
+    assert any("si è interrotta" in m[2] for m in telegram_finto.tipo("msg"))    # l'utente controlla il canale
