@@ -357,6 +357,30 @@ def _cmd_da_controllare(args) -> int:
     return 0
 
 
+def _dati_dataset() -> dict[str, bytes]:
+    """I file del dataset aperto (richiami.json, richiami.csv) su tutto lo storico; senza stampe, usata anche dal giro."""
+    from . import dataset
+    from .episodi import raccogli_episodi
+    from .store import Store
+    with Store(DB) as store:
+        episodi = raccogli_episodi(store.avvisi(None), store.estrazioni_salvate(), None)
+        righe = dataset.righe(store.avvisi(None), episodi, dataset.verifiche(store, episodi))
+    return dataset.file_dataset(righe)
+
+
+def _cmd_esporta_dati(args) -> int:
+    import json
+    file = _dati_dataset()
+    cartella = Path(args.cartella)
+    cartella.mkdir(parents=True, exist_ok=True)
+    for nome, dati in file.items():
+        (cartella / nome).write_bytes(dati)
+    richiami = json.loads(file["richiami.json"])["recalls"]
+    print(f"dataset: {len(richiami)} richiami, {sum(r['verified'] for r in richiami)} verificati -> "
+          f"{cartella.as_posix()}")
+    return 0
+
+
 @_con_lucchetto
 def _cmd_anteprima(args) -> int:
     from .episodi import raccogli_episodi
@@ -619,6 +643,8 @@ def main(argv: list[str] | None = None) -> int:
     comando("da-controllare", _cmd_da_controllare, "elenca gli episodi da controllare con i motivi")
     comando("anteprima", _cmd_anteprima, "genera un episodio in anteprime/, anche con schede non revisionate"
             ).add_argument("chiave")
+    comando("esporta-dati", _cmd_esporta_dati, "scrive il dataset aperto (richiami.json e richiami.csv)"
+            ).add_argument("--cartella", default=(USCITE / "dataset").as_posix())
     if argv is None and len(sys.argv) == 1:
         # esecuzione singola su Azure (infra/command.ps1): gli argomenti arrivano in ALLERTA_ARGS, perché
         # "az containerapp job start --args" scambia "--dal" per una sua opzione

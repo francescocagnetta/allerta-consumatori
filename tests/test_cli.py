@@ -519,3 +519,22 @@ def test_telegram_spento_vale_per_ogni_comando(telegram_finto, monkeypatch, caps
     assert main(["telegram"]) == 1
     assert "Telegram spento" in capsys.readouterr().out
     assert telegram_finto.chiamate == [] and telegram_finto.offsets == []
+
+
+# ---------------- dataset aperto: esporta-dati ----------------
+def test_esporta_dati_scrive_i_due_file(generazione, capsys):
+    from allerta.cli import main
+    from allerta.models import ArchiveEntry
+    from allerta.store import Store
+    _leggi(generazione, LETTURA_COMPLETA)
+    with Store("dati/allerta.db") as s:
+        s.registra_avvisi([ArchiveEntry(id="altro", slug="altro", titolo="Altro", marca="Altra",
+                                        data_pubblicazione=date(2026, 10, 14), motivo_categoria="c",
+                                        pdf_urls=("/y.pdf",))])
+        s.salva_pubblicazione(CHIAVE, "x", "telegram", [1])
+    capsys.readouterr()
+    assert main(["esporta-dati", "--cartella", "fuori"]) == 0
+    assert "dataset: 2 richiami, 1 verificati -> fuori" in capsys.readouterr().out
+    assert (generazione / "fuori" / "richiami.csv").exists()
+    doc = json.loads((generazione / "fuori" / "richiami.json").read_bytes())
+    assert len(doc["recalls"]) == 2 and sum(r["verified"] for r in doc["recalls"]) == 1
