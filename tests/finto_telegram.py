@@ -8,6 +8,7 @@ class FintoTelegram:
         self.formati = []                     # parse_mode di ogni didascalia inviata
         self.errore_al = errore_al            # dopo quanti invii di immagini alzare ErroreTelegram (una volta)
         self.risposte_rotte = risposte_rotte  # answerCallbackQuery fallisce (query troppo vecchia)
+        self.errore_updates = None            # eccezione da alzare a ogni getUpdates (rete giù, token revocato)
 
     def _nuovo(self):
         if self.errore_al is not None:
@@ -56,6 +57,8 @@ class FintoTelegram:
         self.chiamate.append(("risposta", callback_id, testo))
 
     def get_updates(self, offset, attesa=0):
+        if self.errore_updates is not None:
+            raise self.errore_updates
         self.offsets.append(offset)
         self.attese.append(attesa)
         return [u for u in self.updates if offset is None or u["update_id"] >= offset]

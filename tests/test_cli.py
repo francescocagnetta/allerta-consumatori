@@ -660,3 +660,80 @@ def test_dataset_allarme_con_telegram_spento_non_avvisa(dataset_giro, monkeypatc
     dataset_giro.esiti = [RuntimeError("giù")] * 3
     assert [main(["giro"]) for _ in range(3)] == [0, 0, 1]
     assert dataset_giro.avvisi == []
+
+
+def _rete_giu():
+    from allerta.telegram_api import ErroreTelegram
+    return ErroreTelegram("getUpdates", "URLError", incerto=True)
+
+
+def test_risposte_rete_giu_riprova_al_minuto_dopo(telegram_finto, capsys):
+    """Dal 28/11/2026 la rete verso Telegram cade 1-6 volte al giorno per un minuto: non è un guasto da email."""
+    from allerta.cli import DB, LOCK, main
+    from allerta.store import Store
+    telegram_finto.errore_updates = _rete_giu()
+    assert main(["risposte"]) == 0
+    assert "rete verso Telegram" in capsys.readouterr().out and not LOCK.exists()
+    with Store(DB) as s:
+        assert s.kv_leggi("telegram:rete:risposte") == "1"
+    telegram_finto.errore_updates = None
+    assert main(["risposte"]) == 0
+    with Store(DB) as s:
+        assert s.kv_leggi("telegram:rete:risposte") == "0"
+
+
+def test_risposte_rete_giu_per_un_ora_fallisce(telegram_finto, capsys):
+    from allerta.cli import RETE_RISPOSTE_SOGLIA, main
+    telegram_finto.errore_updates = _rete_giu()
+    assert [main(["risposte"]) for _ in range(RETE_RISPOSTE_SOGLIA - 1)] == [0] * (RETE_RISPOSTE_SOGLIA - 1)
+    assert main(["risposte"]) == 1
+    assert f"da {RETE_RISPOSTE_SOGLIA} turni di fila" in capsys.readouterr().out
+    assert main(["risposte"]) == 0                                   # poi una volta ogni RETE_RISPOSTE_SOGLIA turni
+
+
+def test_risposte_errore_di_telegram_non_di_rete_fallisce_subito(telegram_finto):
+    from allerta.cli import main
+    from allerta.telegram_api import ErroreTelegram
+    telegram_finto.errore_updates = ErroreTelegram("getUpdates", "Unauthorized")
+    with pytest.raises(ErroreTelegram):
+        main(["risposte"])
+
+
+@pytest.fixture
+def giro_vuoto(telegram_finto, monkeypatch):
+    import allerta.cli
+    for passo in ("_cmd_prepara", "_cmd_estrai", "_cmd_genera"):
+        monkeypatch.setattr(allerta.cli, passo, lambda args: 0)
+    avvisi = []
+    monkeypatch.setattr(allerta.cli, "_avvisa_giro_fallito", lambda falliti: avvisi.append(falliti))
+    return avvisi
+
+
+def test_giro_rete_telegram_giu_riprova_al_giro_dopo(telegram_finto, giro_vuoto, capsys):
+    from allerta.cli import DB, main
+    from allerta.store import Store
+    telegram_finto.errore_updates = _rete_giu()
+    assert [main(["giro"]) for _ in range(2)] == [0, 0]
+    assert "rete verso Telegram" in capsys.readouterr().out and giro_vuoto == []
+    telegram_finto.errore_updates = None
+    assert main(["giro"]) == 0
+    with Store(DB) as s:
+        assert s.kv_leggi("telegram:rete:giro") == "0"
+
+
+def test_giro_rete_telegram_giu_tre_giri_di_fila_fallisce(telegram_finto, giro_vuoto, capsys):
+    from allerta.cli import main
+    telegram_finto.errore_updates = _rete_giu()
+    assert [main(["giro"]) for _ in range(2)] == [0, 0]
+    assert main(["giro"]) == 1
+    assert "da 3 giri di fila" in capsys.readouterr().out and len(giro_vuoto) == 1
+    assert [main(["giro"]) for _ in range(23)] == [0] * 23           # poi una volta al giorno
+    assert main(["giro"]) == 1
+
+
+def test_giro_errore_di_telegram_non_di_rete_fallisce_subito(telegram_finto, giro_vuoto, capsys):
+    from allerta.cli import main
+    from allerta.telegram_api import ErroreTelegram
+    telegram_finto.errore_updates = ErroreTelegram("getUpdates", "Unauthorized")
+    assert main(["giro"]) == 1
+    assert "ERRORE nel passo telegram" in capsys.readouterr().out and len(giro_vuoto) == 1
