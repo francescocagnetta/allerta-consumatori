@@ -20,9 +20,15 @@ LICENZA = "CC BY 4.0"
 AVVISO = "Dati a scopo informativo: fa fede l'avviso ufficiale del Ministero della Salute."
 
 # solo per i testi liberi (non per lotti e scadenze, codici verificati: toglierne uno lascerebbe un elenco incompleto
-# con verified vero). Almeno 8 cifre, con spazi, punti, trattini, barre, parentesi (e + davanti) in mezzo; oppure un
-# indirizzo email
-_TELEFONO = re.compile(r"\+?\(?\d(?:[ .\-/()]*\d){7,}")
+# con verified vero). Un telefono si riconosce solo con il contesto: una parola da telefono poco prima delle cifre,
+# oppure il prefisso +39/0039, oppure un numero verde 800/803; date, regolamenti (1169/2011), EAN, lotti e misure non
+# combaciano mai. Le cifre attaccate a lettere non contano. Oppure un indirizzo email
+_NUMERO = r"\+?\(?\d(?:[ .\-/()]*\d){5,}(?![\w])"
+_TELEFONO = re.compile(
+    r"(?<![\w])(?:tel\.?|telefono|telefonare|cell\.?|cellulare|fax|numero verde|n\. ?verde|servizio clienti|chiamare"
+    r"|contattare|whatsapp)(?![a-z])[^\d]{0,25}?(?<![\w])" + _NUMERO
+    + r"|(?<![\w])(?:\+|00)39[ .\-]*\d(?:[ .\-/()]*\d){5,}(?![\w])"
+    + r"|(?<![\w/.\-+])80[03][ .\-]\d{3}(?:[ .\-]?\d{2,3})?(?![\w])", re.IGNORECASE)
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
 
 

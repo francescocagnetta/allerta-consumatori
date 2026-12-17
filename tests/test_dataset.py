@@ -108,10 +108,21 @@ def test_tutti_i_lotti(store):
 def test_telefono_ed_email_svuotano_il_campo(store):
     p = prodotto()
     for testo in ("Contattare la ditta, tel. 080 123 4567", "scrivere a info@ditta.it", "+39 080.123-4567",
-                  "tel. 080/5551234", "(0761) 353034"):
+                  "tel. 080/5551234", "telefono (0761) 353034", "+39 080 5551234",
+                  "numero verde 800 123456", "Chiamare 080 5551234"):
         e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "motivo": c(testo)}))
         r = riga_di(e, store)
         assert r["reason"] is None and r["lots"] == ["LC5 BD149T"]
+
+
+@pytest.mark.parametrize("testo", ["LOTTO F0401 1500G", "0703274 - 190424", "8003512811685", "22/10/2021", "01.05.2020",
+                                   "36/40-41/50-51/60", "Reg. (UE) 1169/2011", "lotto 800351281 L123456789"])
+def test_codici_date_e_regolamenti_non_sono_telefoni(store, testo):
+    p = prodotto()
+    e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "motivo": c(testo)}))
+    assert riga_di(e, store)["reason"] == testo
+    r = dataset.righe([avviso("t1", titolo=testo)], [], {})[0]
+    assert r["title"] == testo
 
 
 def test_lotto_lungo_non_filtrato(store):
