@@ -107,7 +107,8 @@ def test_tutti_i_lotti(store):
 
 def test_telefono_ed_email_svuotano_il_campo(store):
     p = prodotto()
-    for testo in ("Contattare la ditta, tel. 080 123 4567", "scrivere a info@ditta.it", "+39 080.123-4567", "tel. 080/5551234", "(0761) 353034"):
+    for testo in ("Contattare la ditta, tel. 080 123 4567", "scrivere a info@ditta.it", "+39 080.123-4567",
+                  "tel. 080/5551234", "(0761) 353034"):
         e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "motivo": c(testo)}))
         r = riga_di(e, store)
         assert r["reason"] is None and r["lots"] == ["LC5 BD149T"]

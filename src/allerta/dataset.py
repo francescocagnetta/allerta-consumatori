@@ -20,7 +20,8 @@ LICENZA = "CC BY 4.0"
 AVVISO = "Dati a scopo informativo: fa fede l'avviso ufficiale del Ministero della Salute."
 
 # solo per i testi liberi (non per lotti e scadenze, codici verificati: toglierne uno lascerebbe un elenco incompleto
-# con verified vero). Almeno 8 cifre, con spazi, punti, trattini, barre, parentesi (e + davanti) in mezzo; oppure un indirizzo email
+# con verified vero). Almeno 8 cifre, con spazi, punti, trattini, barre, parentesi (e + davanti) in mezzo; oppure un
+# indirizzo email
 _TELEFONO = re.compile(r"\+?\(?\d(?:[ .\-/()]*\d){7,}")
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
 
@@ -65,7 +66,8 @@ def _campi_pdf(p: Prodotto, verificato_da: str) -> dict:
     r = p.richiamo
     peso = r.get("peso_volume") or {}
     # il peso non è tra i campi che rendono un richiamo "pronto": solo se verificato, o se l'ha visto una persona
-    net = (peso.get("valore") or "").strip() or None if peso.get("stato") == "verificato" or verificato_da == "human" else None
+    visto = peso.get("stato") == "verificato" or verificato_da == "human"
+    net = (peso.get("valore") or "").strip() or None if visto else None
     return {"product": _pulito(p.titolo), "lots": [c["valore"] for c in r["lotti"]],
             "all_lots": tutti_i_lotti(p), "expiry_dates": _scadenze(p), "net_quantity": _pulito(net),
             "reason": _pulito(((r.get("motivo") or {}).get("valore") or "").strip() or None)}
