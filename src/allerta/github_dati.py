@@ -43,11 +43,27 @@ class RepoDati:
             dettaglio = f"HTTP {codice}" if codice else type(e).__name__
             raise ErroreGitHub(f"GitHub {metodo} {percorso}: {dettaglio}".replace(self._token, "***")) from None
 
+    def _campo(self, percorso: str, risposta, *chiavi):
+        """Estrae un campo annidato; una forma inattesa diventa ErroreGitHub (mai il token)."""
+        try:
+            for k in chiavi:
+                risposta = risposta[k]
+            return risposta
+        except (KeyError, TypeError, IndexError):
+            raise ErroreGitHub(f"GitHub {percorso}: risposta inattesa") from None
+
     def aggiorna(self, file: dict[str, bytes], messaggio: str) -> bool:
-        sha = self._chiama("GET", "git/ref/heads/main")["object"]["sha"]
-        albero = self._chiama("GET", f"git/commits/{sha}")["tree"]["sha"]
-        radice = {v["path"]: v["sha"] for v in self._chiama("GET", f"git/trees/{albero}")["tree"]
-                  if v.get("type") == "blob"}
+        if any("/" in n for n in file):
+            raise ValueError("sono supportati solo file nella radice del repository")
+        sha = self._campo("git/ref/heads/main", self._chiama("GET", "git/ref/heads/main"), "object", "sha")
+        p = f"git/commits/{sha}"
+        albero = self._campo(p, self._chiama("GET", p), "tree", "sha")
+        p = f"git/trees/{albero}"
+        voci_radice = self._campo(p, self._chiama("GET", p), "tree")
+        try:
+            radice = {v["path"]: v["sha"] for v in voci_radice if v.get("type") == "blob"}
+        except (KeyError, TypeError, AttributeError):
+            raise ErroreGitHub(f"GitHub {p}: risposta inattesa") from None
         cambiati = {n: d for n, d in file.items() if radice.get(n) != sha_blob(d)}
         if not cambiati:
             return False
@@ -55,9 +71,11 @@ class RepoDati:
         for nome, dati in cambiati.items():
             blob = self._chiama("POST", "git/blobs", {"content": base64.b64encode(dati).decode("ascii"),
                                                       "encoding": "base64"})
-            voci.append({"path": nome, "mode": "100644", "type": "blob", "sha": blob["sha"]})
-        nuovo_albero = self._chiama("POST", "git/trees", {"base_tree": albero, "tree": voci})["sha"]
-        commit = self._chiama("POST", "git/commits",
-                              {"message": messaggio, "tree": nuovo_albero, "parents": [sha]})["sha"]
+            voci.append({"path": nome, "mode": "100644", "type": "blob",
+                         "sha": self._campo("git/blobs", blob, "sha")})
+        nuovo_albero = self._campo("git/trees", self._chiama(
+            "POST", "git/trees", {"base_tree": albero, "tree": voci}), "sha")
+        commit = self._campo("git/commits", self._chiama(
+            "POST", "git/commits", {"message": messaggio, "tree": nuovo_albero, "parents": [sha]}), "sha")
         self._chiama("PATCH", "git/refs/heads/main", {"sha": commit, "force": False})
         return True

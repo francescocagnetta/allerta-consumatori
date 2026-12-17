@@ -78,3 +78,26 @@ def test_errore_di_rete_senza_token_nel_messaggio():
 
 def test_sha_blob_come_git():
     assert sha_blob(b"ciao\n") == "887ae9333d92a1d72400c210546e28baa1050e44"
+
+
+@pytest.mark.parametrize("passo", ["ref", "blob", "commit"])
+def test_risposta_inattesa_diventa_errore_github(passo):
+    http = HttpFinto({})
+    originale = http.__call__
+
+    def rotto(metodo, url, corpo=None):
+        p = url.removeprefix(BASE + "/")
+        if (passo == "ref" and p == "git/ref/heads/main") or (passo == "blob" and p == "git/blobs") \
+                or (passo == "commit" and p == "git/commits"):
+            return {}
+        return originale(metodo, url, corpo)
+    with pytest.raises(ErroreGitHub) as e:
+        RepoDati(TOKEN, "o/r", rotto).aggiorna({"a.json": b"uno"}, "m")
+    assert "risposta inattesa" in str(e.value) and TOKEN not in str(e.value)
+
+
+def test_nome_con_cartella_valueerror_senza_rete():
+    http = HttpFinto({})
+    with pytest.raises(ValueError):
+        RepoDati(TOKEN, "o/r", http).aggiorna({"dati/a.json": b"x"}, "m")
+    assert http.chiamate == []
