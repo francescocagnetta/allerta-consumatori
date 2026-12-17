@@ -20,8 +20,8 @@ LICENZA = "CC BY 4.0"
 AVVISO = "Dati a scopo informativo: fa fede l'avviso ufficiale del Ministero della Salute."
 
 # solo per i testi liberi (non per lotti e scadenze, codici verificati: toglierne uno lascerebbe un elenco incompleto
-# con verified vero). Almeno 8 cifre, con spazi, punti, trattini (e + davanti) in mezzo; oppure un indirizzo email
-_TELEFONO = re.compile(r"\+?\d(?:[ .\-]*\d){7,}")
+# con verified vero). Almeno 8 cifre, con spazi, punti, trattini, barre, parentesi (e + davanti) in mezzo; oppure un indirizzo email
+_TELEFONO = re.compile(r"\+?\(?\d(?:[ .\-/()]*\d){7,}")
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
 
 
@@ -48,8 +48,17 @@ def verifiche(store: Store, episodi: list[Episodio]) -> dict[str, str]:
 
 
 def _scadenze(p: Prodotto) -> list[str]:
-    d = lambda v: data_mostrata(v) if v else ""  # noqa: E731
-    return [f"dal {d(v[0])} al {d(v[1])}" if len(v) == 2 else d(v[0]) for v in _voci_scadenza(p)]
+    """Le scadenze come stampate; una voce vuota si salta, un intervallo a metà mostra solo il lato che c'è."""
+    out = []
+    for v in _voci_scadenza(p):
+        d = [data_mostrata(x) for x in v if x]
+        if len(v) == 2 and len(d) == 1:
+            out.append(f"dal {d[0]}" if v[0] else f"al {d[0]}")
+        elif len(d) == 2:
+            out.append(f"dal {d[0]} al {d[1]}")
+        elif d:
+            out.append(d[0])
+    return out
 
 
 def _campi_pdf(p: Prodotto, verificato_da: str) -> dict:

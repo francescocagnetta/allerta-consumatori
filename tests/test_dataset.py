@@ -7,10 +7,9 @@ from datetime import date
 import pytest
 
 from allerta import dataset
-from allerta.episodi import Prodotto
+from allerta.episodi import Prodotto, marca_mostrata
 from allerta.generazione import impronta_dati
 from allerta.maiuscole import nome_marca
-from allerta.episodi import marca_mostrata
 from allerta.models import ArchiveEntry
 from allerta.store import Store
 from esempi import c, ep as episodio, prodotto
@@ -31,7 +30,7 @@ def pubblica(store, e):
     store.salva_pubblicazione(e.chiave, "x", "telegram", [1])
 
 
-def riga_di(e, store, id_="b1", pubblicato=True, **kw):
+def riga_di(e, store, pubblicato=True):
     if pubblicato:
         pubblica(store, e)
     a = e.prodotti[0].avvisi[0]
@@ -59,7 +58,7 @@ def test_pronto_pubblicato_ha_lotti_verificati(store):
     assert r["pdf_urls"] == ["https://www.salute.gov.it/new/sites/default/files/b1.pdf"]
 
 
-def _da_controllare(**kw):
+def _da_controllare():
     p = prodotto()
     p = dataclasses.replace(p, richiamo={**p.richiamo, "pronto": False})
     return dataclasses.replace(episodio(p), stato="da_controllare", motivi=("x",))
@@ -108,7 +107,7 @@ def test_tutti_i_lotti(store):
 
 def test_telefono_ed_email_svuotano_il_campo(store):
     p = prodotto()
-    for testo in ("Contattare la ditta, tel. 080 123 4567", "scrivere a info@ditta.it", "+39 080.123-4567"):
+    for testo in ("Contattare la ditta, tel. 080 123 4567", "scrivere a info@ditta.it", "+39 080.123-4567", "tel. 080/5551234", "(0761) 353034"):
         e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "motivo": c(testo)}))
         r = riga_di(e, store)
         assert r["reason"] is None and r["lots"] == ["LC5 BD149T"]
@@ -165,3 +164,17 @@ def test_csv_con_virgole_e_a_capo(store):
     riga = dict(zip(letto[0], letto[1]))
     assert riga["title"] == 'Pasta, "extra"\nfine' and riga["lots"] == "A1 | B2"
     assert riga["verified"] == "true" and riga["verified_by"] == "pdf_text" and riga["all_lots"] == "false"
+
+
+def test_scadenze_vuote_e_intervallo_a_meta(store):
+    p = prodotto()
+    sc = [c(""), {**c("2027-01-01"), "intervallo": "dal"}, {**c(""), "intervallo": "al"},
+          {**c(""), "intervallo": "dal"}, {**c("2027-03-31"), "intervallo": "al"}, c("2027-05-29")]
+    e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "scadenze": sc}))
+    assert riga_di(e, store)["expiry_dates"] == ["dal 01/01/2027", "al 31/03/2027", "29/05/2027"]
+
+
+def test_peso_non_verificato_resta_vuoto_anche_se_pdf_text(store):
+    p = prodotto(peso=c("250g", "da_verificare"))
+    r = riga_di(episodio(p), store)
+    assert r["verified_by"] == "pdf_text" and r["net_quantity"] is None
