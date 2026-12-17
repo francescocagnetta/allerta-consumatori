@@ -16,6 +16,9 @@
 
 .EXAMPLE
   pwsh infra/azure.ps1 -Subscription <id> -Email <address> -Image ghcr.io/francescocagnetta/allerta:<tag> -GhcrUser fcagnetta -Telegram off -Create
+
+.EXAMPLE
+  pwsh infra/azure.ps1 -Subscription <id> -Email <address> -Image ghcr.io/francescocagnetta/allerta:<tag> -GhcrUser fcagnetta -Telegram on -Dataset on -Create
 #>
 param(
     [Parameter(Mandatory)][string]$Subscription,
