@@ -83,3 +83,11 @@ def test_parse_nodes_tiene_il_percorso():
     assert e.percorso == "/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/richiamo-x"
     assert e.slug == "richiamo-x"
     assert e.url_pagina == "https://www.salute.gov.it/new/it/avvisi/avvisi-e-richiami-di-prodotti-alimentari/richiamo-x"
+
+def test_parse_nodes_alias_radice_da_percorso_vuoto():
+    node = _node("a", "Richiamo Y", "09/10/2026")
+    node["path"]["alias"] = "/"
+    e = parse_nodes([node])[0]
+    assert e.percorso == ""
+    assert e.slug == ""
+    assert e.url_pagina == ""
