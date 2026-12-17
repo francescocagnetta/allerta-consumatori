@@ -61,7 +61,7 @@ class Store:
         with self.db:
             for id_ in ritirati:
                 self.db.execute("INSERT OR REPLACE INTO kv (chiave, valore) VALUES (?, '1')", (f"ritirato:{id_}",))
-            for id_ in pubblicati:
+            for id_ in self.ids_ritirati() & pubblicati - ritirati:    # solo i ritirati tornati pubblicati
                 self.db.execute("DELETE FROM kv WHERE chiave = ?", (f"ritirato:{id_}",))
 
     def ids_ritirati(self) -> set[str]:

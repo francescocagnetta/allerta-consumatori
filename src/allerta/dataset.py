@@ -26,7 +26,9 @@ AVVISO = "Dati a scopo informativo: fa fede l'avviso ufficiale del Ministero del
 _NUMERO = r"\+?\(?\d(?:[ .\-/()]*\d){5,}(?![\w])"
 _TELEFONO = re.compile(
     r"(?<![\w])(?:tel\.?|telefono|telefonare|cell\.?|cellulare|fax|numero verde|n\. ?verde|servizio clienti|chiamare"
-    r"|contattare|whatsapp)(?![a-z])[^\d]{0,25}?(?<![\w])" + _NUMERO
+    r"|contatt\w*|whatsapp|informazioni|info|rivolgersi|recapito)(?![a-z])[^\d]{0,25}?(?<![\w])" + _NUMERO
+    # "numero" da solo vale solo con un numero a forma di telefono (con separatori): "lotto numero 12345678" no
+    + r"|(?<![\w])numero(?![a-z])[^\d]{0,25}?(?<![\w])\+?\(?\d{2,}[ .\-/)]+\d(?:[ .\-/()]*\d){3,}(?![\w])"
     + r"|(?<![\w])(?:\+|00)39[ .\-]*\d(?:[ .\-/()]*\d){5,}(?![\w])"
     + r"|(?<![\w/.\-+])80[03][ .\-]\d{3}(?:[ .\-]?\d{2,3})?(?![\w])", re.IGNORECASE)
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+")
