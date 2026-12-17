@@ -538,3 +538,82 @@ def test_esporta_dati_scrive_i_due_file(generazione, capsys):
     assert (generazione / "fuori" / "richiami.csv").exists()
     doc = json.loads((generazione / "fuori" / "richiami.json").read_bytes())
     assert len(doc["recalls"]) == 2 and sum(r["verified"] for r in doc["recalls"]) == 1
+
+
+# ---------------- dataset aperto: passo del giro e allarme ----------------
+@pytest.fixture
+def dataset_giro(telegram_finto, generazione, monkeypatch):
+    """Giro con Telegram finto, passi vuoti, dataset acceso e RepoDati finto (chiamate registrate)."""
+    import allerta.cli
+    import allerta.github_dati
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=42, pausa_secondi=0, giorni_max=100000, dataset=True, dataset_repo="u/dati"),
+                 generazione / "config" / "allerta.json")
+    (generazione / "config" / "segreti.env").write_text("TELEGRAM_TOKEN=123:finto\nALLERTA_DATASET_TOKEN=segreto-xyz\n",
+                                                        encoding="utf-8")
+    for passo in ("_cmd_prepara", "_cmd_estrai", "_cmd_genera"):
+        monkeypatch.setattr(allerta.cli, passo, lambda args: 0)
+    monkeypatch.setattr(allerta.cli, "_dati_dataset", lambda: {"a.csv": b"x"})
+    avvisi = []
+    monkeypatch.setattr(allerta.cli, "_avvisa_giro_fallito", lambda falliti: avvisi.append(falliti))
+
+    class Finto:
+        esiti = []                      # per ogni chiamata: True/False oppure un'eccezione
+        chiamate = []
+
+        def __init__(self, token, repo, http=None):
+            Finto.chiamate.append((token, repo))
+
+        def aggiorna(self, file, messaggio):
+            Finto.chiamate.append((file, messaggio))
+            e = Finto.esiti.pop(0) if Finto.esiti else True
+            if isinstance(e, Exception):
+                raise e
+            return e
+    Finto.esiti, Finto.chiamate = [], []
+    monkeypatch.setattr(allerta.github_dati, "RepoDati", Finto)
+    Finto.avvisi = avvisi
+    return Finto
+
+
+def test_giro_dataset_spento_non_chiama_github(dataset_giro, generazione, capsys):
+    from allerta.cli import main
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=42, pausa_secondi=0, giorni_max=100000), generazione / "config" / "allerta.json")
+    assert main(["giro"]) == 0
+    assert dataset_giro.chiamate == [] and "dataset" not in capsys.readouterr().out
+
+
+def test_giro_dataset_aggiornato(dataset_giro, capsys):
+    from allerta.cli import main
+    dataset_giro.esiti = [True, False]
+    assert main(["giro"]) == 0
+    assert "dataset: aggiornato" in capsys.readouterr().out
+    assert dataset_giro.chiamate[0] == ("segreto-xyz", "u/dati")
+    assert dataset_giro.chiamate[1] == ({"a.csv": b"x"}, "Aggiornamento dei richiami")
+    assert main(["giro"]) == 0
+    assert "dataset: invariato" in capsys.readouterr().out
+
+
+def test_dataset_fallito_tre_volte_allarme(dataset_giro, capsys):
+    from allerta.cli import main
+    dataset_giro.esiti = [RuntimeError("giù")] * 3
+    assert [main(["giro"]) for _ in range(3)] == [0, 0, 1]
+    out = capsys.readouterr().out
+    assert "ERRORE nel passo dataset: RuntimeError: giù" in out and "segreto-xyz" not in out
+    assert dataset_giro.avvisi == [["invio del dataset fallito da 3 giri di fila"]]
+
+
+def test_dataset_riuscito_azzera_il_contatore(dataset_giro):
+    from allerta.cli import main
+    dataset_giro.esiti = [RuntimeError("x"), RuntimeError("x"), True, RuntimeError("x"), RuntimeError("x")]
+    assert [main(["giro"]) for _ in range(5)] == [0] * 5
+    assert dataset_giro.avvisi == []
+
+
+def test_dataset_senza_token_e_fallimento_chiaro(dataset_giro, generazione, capsys):
+    from allerta.cli import main
+    (generazione / "config" / "segreti.env").write_text("TELEGRAM_TOKEN=123:finto\n", encoding="utf-8")
+    assert main(["giro"]) == 0
+    assert "ERRORE nel passo dataset: ValueError: mancano ALLERTA_DATASET_TOKEN" in capsys.readouterr().out
+    assert dataset_giro.chiamate == []

@@ -78,3 +78,21 @@ def test_chat_admin_da_ambiente_vince_sul_file(tmp_path):
 def test_chat_admin_non_numerica_e_un_errore(tmp_path):
     with pytest.raises(ValueError, match="ALLERTA_TELEGRAM_ADMIN_CHAT"):
         carica_config(tmp_path / "manca.json", {"ALLERTA_TELEGRAM_ADMIN_CHAT": "@utente"})
+
+
+def test_config_dataset_on_off_e_valore_sbagliato(tmp_path):
+    import pytest
+    p = tmp_path / "manca.json"
+    assert carica_config(p, {}).dataset is False and carica_config(p, {}).dataset_repo is None
+    cfg = carica_config(p, {"ALLERTA_DATASET": "on", "ALLERTA_DATASET_REPO": "utente/dati"})
+    assert cfg.dataset is True and cfg.dataset_repo == "utente/dati"
+    assert carica_config(p, {"ALLERTA_DATASET": "off"}).dataset is False
+    with pytest.raises(ValueError, match="ALLERTA_DATASET"):
+        carica_config(p, {"ALLERTA_DATASET": "forse"})
+
+
+def test_segreto_dataset_da_ambiente(tmp_path):
+    assert carica_segreti(tmp_path / "manca.env", {"ALLERTA_DATASET_TOKEN": "t"}) == {"ALLERTA_DATASET_TOKEN": "t"}
+    p = tmp_path / "segreti.env"
+    p.write_text("TELEGRAM_TOKEN=a\nALLERTA_DATASET_TOKEN=b\n", encoding="utf-8")
+    assert carica_segreti(p)["ALLERTA_DATASET_TOKEN"] == "b"
