@@ -638,7 +638,6 @@ def test_dataset_senza_token_e_fallimento_chiaro(dataset_giro, generazione, caps
 
 
 def test_dataset_riuscito_non_nasconde_un_errore_precedente(dataset_giro, generazione):
-    import allerta.cli
     from allerta.cli import main
     from allerta.configurazione import Config, salva_config
     salva_config(Config(chat_utente=None, pausa_secondi=0, giorni_max=100000, dataset=True, dataset_repo="u/dati"),

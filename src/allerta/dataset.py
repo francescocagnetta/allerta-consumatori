@@ -40,7 +40,9 @@ def _pulito(testo: str | None) -> str | None:
 
 
 def verifiche(store: Store, episodi: list[Episodio]) -> dict[str, str]:
-    """Chiave dell'episodio -> "pronto" o "confermato", solo per gli episodi pubblicati e ancora verificati."""
+    """Chiave dell'episodio -> "pronto" o "confermato", solo per gli episodi pubblicati e ancora verificati.
+    La chiave dell'episodio non contiene gli id degli avvisi: un avviso che si aggiunge nello stesso giorno a un
+    episodio "pronto" già pubblicato risulta verificato. La precisione regge perché la verifica è automatica."""
     esito = {}
     for ep in episodi:
         if store.pubblicazione(ep.chiave) is None:

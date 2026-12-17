@@ -40,6 +40,9 @@ class RepoDati:
             raise
         except Exception as e:                # HTTP non 2xx, rete, timeout: mai token né URL nel messaggio
             codice = getattr(e, "code", None)
+            chiudi = getattr(e, "close", None)
+            if isinstance(e, urllib.error.HTTPError) and chiudi:
+                chiudi()                      # HTTPError è anche una risposta aperta: niente ResourceWarning
             dettaglio = f"HTTP {codice}" if codice else type(e).__name__
             raise ErroreGitHub(f"GitHub {metodo} {percorso}: {dettaglio}".replace(self._token, "***")) from None
 
