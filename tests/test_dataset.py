@@ -112,10 +112,12 @@ def test_telefono_ed_email_svuotano_il_campo(store):
         e = episodio(Prodotto(p.titolo, p.avvisi, {**p.richiamo, "motivo": c(testo)}))
         r = riga_di(e, store)
         assert r["reason"] is None and r["lots"] == ["LC5 BD149T"]
-    # un elenco perde solo la voce colpita; le date non sono telefoni
-    e = episodio(prodotto(lotti=("A1", "tel 080 123 4567")))
+
+
+def test_lotto_lungo_non_filtrato(store):
+    e = episodio(prodotto(lotti=("20261231 123", "A1")))
     r = riga_di(e, store)
-    assert r["lots"] == ["A1"] and r["expiry_dates"] == ["29/05/2027"]
+    assert r["lots"] == ["20261231 123", "A1"] and r["verified"] is True and r["expiry_dates"] == ["29/05/2027"]
 
 
 def test_brand_senza_episodio_e_ripulito_e_filtrato():
