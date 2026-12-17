@@ -617,3 +617,29 @@ def test_dataset_senza_token_e_fallimento_chiaro(dataset_giro, generazione, caps
     assert main(["giro"]) == 0
     assert "ERRORE nel passo dataset: ValueError: mancano ALLERTA_DATASET_TOKEN" in capsys.readouterr().out
     assert dataset_giro.chiamate == []
+
+
+def test_dataset_riuscito_non_nasconde_un_errore_precedente(dataset_giro, generazione):
+    import allerta.cli
+    from allerta.cli import main
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=None, pausa_secondi=0, giorni_max=100000, dataset=True, dataset_repo="u/dati"),
+                 generazione / "config" / "allerta.json")
+    assert main(["giro"]) == 1
+    assert dataset_giro.chiamate    # il passo è girato lo stesso
+
+
+def test_dataset_con_telegram_spento_gira(dataset_giro, monkeypatch, capsys):
+    from allerta.cli import main
+    monkeypatch.setenv("ALLERTA_TELEGRAM", "off")
+    assert main(["giro"]) == 0
+    out = capsys.readouterr().out
+    assert "Telegram spento" in out and "dataset: aggiornato" in out
+
+
+def test_dataset_allarme_con_telegram_spento_non_avvisa(dataset_giro, monkeypatch):
+    from allerta.cli import main
+    monkeypatch.setenv("ALLERTA_TELEGRAM", "off")
+    dataset_giro.esiti = [RuntimeError("giù")] * 3
+    assert [main(["giro"]) for _ in range(3)] == [0, 0, 1]
+    assert dataset_giro.avvisi == []

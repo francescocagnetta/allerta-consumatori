@@ -556,6 +556,7 @@ def _giro() -> int:
     if allarme_dataset:
         print(f"ERRORE {allarme_dataset}")
         if cfg.telegram and cfg.chat_utente is not None:
+            # limite accettato: può essere assorbito dal filtro di 24 ore di avviso:giro (come lo scarico); l'uscita 1 manda comunque l'email di Azure
             _avvisa_giro_fallito([allarme_dataset])
         esito = 1
     return esito
@@ -606,7 +607,7 @@ def _conta_scarico_fallito(fallito: bool) -> str | None:
 def _passo_dataset(cfg) -> str | None:
     """Invia il dataset aperto al repository dei dati. Non ferma mai il giro e non cambia l'esito degli altri passi:
     restituisce il testo dell'allarme solo al DATASET_SOGLIA-esimo fallimento di fila (poi ogni 24 giri)."""
-    if not cfg.dataset:
+    if not cfg.dataset:          # con ALLERTA_DATASET=off il contatore resta fermo (non si azzera): scelta voluta
         return None
     fallito = False
     try:
