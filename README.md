@@ -78,6 +78,16 @@ Configurazione: [`config/allerta.json`](config/allerta.json) (non segreta) e `co
 - **Azure:** Bicep e script in [`infra/`](infra/) (Container Apps Jobs a consumo, Azure Files, Azure OpenAI);
   costi stimati in [`infra/COSTS.md`](infra/COSTS.md).
 
+## Dati aperti / Open data
+
+I richiami sono pubblicati anche come dati aperti (CC BY 4.0) nel repository
+[allerta-consumatori-dati](https://github.com/francescocagnetta/allerta-consumatori-dati). Per precisione, lotti e
+date di scadenza compaiono solo quando sono stati verificati sul PDF ufficiale; altrimenti il campo resta vuoto.
+
+Recalls are also published as open data (CC BY 4.0) in
+[allerta-consumatori-dati](https://github.com/francescocagnetta/allerta-consumatori-dati). Lots and expiry dates are
+included only when verified against the official PDF; otherwise the field is left empty.
+
 ## Avvertenza
 
 Progetto indipendente, **non affiliato al Ministero della Salute**. In caso di differenze fa fede sempre l'avviso

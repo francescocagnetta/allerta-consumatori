@@ -33,6 +33,14 @@ param telegramAdminChat string
 @description('Telegram on Azure: "off": Azure never talks to Telegram; "on": the jobs publish and read the button taps.')
 param telegramMode string = 'off'
 
+@secure()
+@description('Fine-grained GitHub token for the open dataset repository (Contents read and write on that repository only).')
+param datasetToken string
+
+@allowed(['off', 'on'])
+@description('Open dataset: "off": the run job never publishes it; "on": after each run it pushes the dataset to GitHub.')
+param datasetMode string = 'off'
+
 @description('Alert threshold: tokens processed by the AI deployment in 24 hours (normal use is ~100,000).')
 param tokensAlertPerDay int = 1000000
 
@@ -66,6 +74,8 @@ module resources 'resources.bicep' = {
     telegramToken: telegramToken
     telegramAdminChat: telegramAdminChat
     telegramMode: telegramMode
+    datasetToken: datasetToken
+    datasetMode: datasetMode
     tokensAlertPerDay: tokensAlertPerDay
   }
 }

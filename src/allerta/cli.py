@@ -20,6 +20,7 @@ LOCK_SCADUTO = 2 * 3600                       # un lock più vecchio è di un gi
 _tenuto = 0                                   # quante volte questo processo ha preso il lucchetto (rientrante)
 ATTESA_GIRO = 180                             # secondi: su Azure il lavoro delle risposte può tenere il lucchetto
 SCARICO_SOGLIA = 3                           # giri di fila senza scaricare dal Ministero prima dell'allarme
+DATASET_SOGLIA = 3                           # giri di fila senza inviare il dataset prima dell'allarme
 
 
 def _dal_default() -> date:
@@ -357,6 +358,33 @@ def _cmd_da_controllare(args) -> int:
     return 0
 
 
+def _dati_dataset() -> dict[str, bytes]:
+    """I file del dataset aperto (richiami.json, richiami.csv) su tutto lo storico; senza stampe, usata anche dal giro."""
+    from . import dataset
+    from .episodi import raccogli_episodi
+    from .store import Store
+    with Store(DB) as store:
+        ritirati = store.ids_ritirati()           # depubblicati dal Ministero: fuori dal dataset
+        avvisi = [a for a in store.avvisi(None) if a.id not in ritirati]
+        episodi = raccogli_episodi(avvisi, store.estrazioni_salvate(), None)
+        righe = dataset.righe(avvisi, episodi, dataset.verifiche(store, episodi))
+    return dataset.file_dataset(righe)
+
+
+@_con_lucchetto
+def _cmd_esporta_dati(args) -> int:
+    import json
+    file = _dati_dataset()
+    cartella = Path(args.cartella)
+    cartella.mkdir(parents=True, exist_ok=True)
+    for nome, dati in file.items():
+        (cartella / nome).write_bytes(dati)
+    richiami = json.loads(file["richiami.json"])["recalls"]
+    print(f"dataset: {len(richiami)} richiami, {sum(r['verified'] for r in richiami)} verificati -> "
+          f"{cartella.as_posix()}")
+    return 0
+
+
 @_con_lucchetto
 def _cmd_anteprima(args) -> int:
     from .episodi import raccogli_episodi
@@ -524,9 +552,21 @@ def _giro() -> int:
         copia_giornaliera(DB, BACKUP, date.today())
     except Exception as err:                   # una copia mancata non ferma il giro: si riprova al giro dopo
         print(f"ERRORE copia giornaliera dell'archivio: {type(err).__name__}: {err}")
+    esito = _giro_telegram(cfg, falliti, len(passi), allarme_scarico)
+    allarme_dataset = _passo_dataset(cfg)
+    if allarme_dataset:
+        print(f"ERRORE {allarme_dataset}")
+        if cfg.telegram and cfg.chat_utente is not None:
+            # limite accettato: può essere assorbito dal filtro di 24 ore di avviso:giro (come lo scarico); l'uscita 1 manda comunque l'email di Azure
+            _avvisa_giro_fallito([allarme_dataset])
+        esito = 1
+    return esito
+
+
+def _giro_telegram(cfg, falliti: list[str], n_passi: int, allarme_scarico: str | None) -> int:
     if not cfg.telegram:                       # ALLERTA_TELEGRAM=off: mai parlare con Telegram
         print("Telegram spento: passo saltato")
-        return 1 if len(falliti) == len(passi) or allarme_scarico else 0   # senza Telegram resta l'esito del lavoro
+        return 1 if len(falliti) == n_passi or allarme_scarico else 0   # senza Telegram resta l'esito del lavoro
     if cfg.chat_utente is None:                # senza la chat i controlli e gli avvisi non arrivano a nessuno
         print("ERRORE: manca la chat dell'amministratore (ALLERTA_TELEGRAM_ADMIN_CHAT su Azure, "
               "oppure 'allerta telegram collega' in locale)")
@@ -541,7 +581,7 @@ def _giro() -> int:
         falliti.append(f"telegram: {type(err).__name__}")
         _avvisa_giro_fallito(falliti)
         return 1
-    if len(falliti) == len(passi):
+    if len(falliti) == n_passi:
         _avvisa_giro_fallito(falliti)
     elif allarme_scarico:
         _avvisa_giro_fallito([allarme_scarico])
@@ -562,6 +602,41 @@ def _conta_scarico_fallito(fallito: bool) -> str | None:
         return None
     if n >= SCARICO_SOGLIA and (n - SCARICO_SOGLIA) % 24 == 0:
         return f"scaricamento dal Ministero fallito da {n} giri di fila"
+    return None
+
+
+def _passo_dataset(cfg) -> str | None:
+    """Invia il dataset aperto al repository dei dati. Non ferma mai il giro e non cambia l'esito degli altri passi:
+    restituisce il testo dell'allarme solo al DATASET_SOGLIA-esimo fallimento di fila (poi ogni 24 giri)."""
+    if not cfg.dataset:          # con ALLERTA_DATASET=off il contatore resta fermo (non si azzera): scelta voluta
+        return None
+    fallito = False
+    try:
+        from .configurazione import carica_segreti
+        from .github_dati import RepoDati
+        token = carica_segreti(SEGRETI).get("ALLERTA_DATASET_TOKEN")
+        if not token or not cfg.dataset_repo:
+            raise ValueError("mancano ALLERTA_DATASET_TOKEN o ALLERTA_DATASET_REPO")
+        fatto = RepoDati(token, cfg.dataset_repo).aggiorna(_dati_dataset(), "Aggiornamento dei richiami")
+        print("dataset: aggiornato" if fatto else "dataset: invariato")
+    except Exception as err:
+        fallito = True
+        print(f"ERRORE nel passo dataset: {type(err).__name__}: {err}")
+    return _conta_dataset_fallito(fallito)
+
+
+def _conta_dataset_fallito(fallito: bool) -> str | None:
+    """Come _conta_scarico_fallito, per l'invio del dataset (chiave kv dataset:falliti)."""
+    from .store import Store
+    try:
+        with Store(DB) as store:
+            n = int(store.kv_leggi("dataset:falliti") or 0) + 1 if fallito else 0
+            store.kv_scrivi("dataset:falliti", str(n))
+    except Exception as err:              # il contatore non deve mai fermare il giro
+        print(f"ERRORE contatore del dataset: {type(err).__name__}")
+        return None
+    if n >= DATASET_SOGLIA and (n - DATASET_SOGLIA) % 24 == 0:
+        return f"invio del dataset fallito da {n} giri di fila"
     return None
 
 
@@ -619,6 +694,8 @@ def main(argv: list[str] | None = None) -> int:
     comando("da-controllare", _cmd_da_controllare, "elenca gli episodi da controllare con i motivi")
     comando("anteprima", _cmd_anteprima, "genera un episodio in anteprime/, anche con schede non revisionate"
             ).add_argument("chiave")
+    comando("esporta-dati", _cmd_esporta_dati, "scrive il dataset aperto (richiami.json e richiami.csv)"
+            ).add_argument("--cartella", default=(USCITE / "dataset").as_posix())
     if argv is None and len(sys.argv) == 1:
         # esecuzione singola su Azure (infra/command.ps1): gli argomenti arrivano in ALLERTA_ARGS, perché
         # "az containerapp job start --args" scambia "--dal" per una sua opzione

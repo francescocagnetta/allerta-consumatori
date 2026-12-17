@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
-SEGRETI_DA_AMBIENTE = ("TELEGRAM_TOKEN",)   # su Azure: segreti dei lavori di Container Apps
+SEGRETI_DA_AMBIENTE = ("TELEGRAM_TOKEN", "ALLERTA_DATASET_TOKEN")   # su Azure: segreti dei lavori di Container Apps
 
 
 @dataclass
@@ -22,6 +22,8 @@ class Config:
     ai_endpoint: str | None = None          # es. https://ais-allerta-prod-weu-001.cognitiveservices.azure.com/
     ai_deployment: str = "gpt-4.1-mini"
     telegram: bool = True                   # False: il giro non parla con Telegram
+    dataset: bool = False                   # True: il giro invia il dataset aperto al repository dei dati
+    dataset_repo: str | None = None         # es. francescocagnetta/allerta-consumatori-dati
 
 
 _SI_NO = {"on": True, "off": False}
@@ -37,6 +39,12 @@ def _da_ambiente(cfg: Config, ambiente: Mapping[str, str]) -> Config:
         if ambiente["ALLERTA_TELEGRAM"] not in _SI_NO:
             raise ValueError(f"ALLERTA_TELEGRAM deve essere on oppure off: {ambiente['ALLERTA_TELEGRAM']!r}")
         cfg.telegram = _SI_NO[ambiente["ALLERTA_TELEGRAM"]]
+    if "ALLERTA_DATASET" in ambiente:
+        if ambiente["ALLERTA_DATASET"] not in _SI_NO:
+            raise ValueError(f"ALLERTA_DATASET deve essere on oppure off: {ambiente['ALLERTA_DATASET']!r}")
+        cfg.dataset = _SI_NO[ambiente["ALLERTA_DATASET"]]
+    if "ALLERTA_DATASET_REPO" in ambiente:
+        cfg.dataset_repo = ambiente["ALLERTA_DATASET_REPO"]
     if "ALLERTA_TELEGRAM_ADMIN_CHAT" in ambiente:      # su Azure: segreto dei lavori; vince sul file
         try:
             cfg.chat_utente = int(ambiente["ALLERTA_TELEGRAM_ADMIN_CHAT"])

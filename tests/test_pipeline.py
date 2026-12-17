@@ -50,6 +50,21 @@ def test_sincronizza_e_gruppi(tmp_path):
     assert [[e.id for e in g] for g in gruppi_da_estrarre(s, date(2026, 10, 1))] == [["a", "b"]]
 
 
+def test_avvisi_ritirati_registrati_e_ripubblicati(tmp_path):
+    ritirato = {**_node("b", "Moka", "13/10/2026"), "field_depubblicato": True}
+    s, fonte = _pronto(tmp_path, [_node("a", "Moka", "13/10/2026"), _node("b", "Moka", "13/10/2026")])
+    assert s.ids_ritirati() == set()
+    fonte.nodes = [_node("a", "Moka", "13/10/2026"), ritirato]
+    sincronizza(s, fonte)
+    assert s.ids_ritirati() == {"b"} and {e.id for e in s.avvisi()} == {"a", "b"}   # il resto del programma non cambia
+    fonte.nodes = [_node("a", "Moka", "13/10/2026")]                                # sparito dall'elenco: non è ritirato
+    sincronizza(s, fonte)
+    assert s.ids_ritirati() == {"b"}
+    fonte.nodes = [_node("a", "Moka", "13/10/2026"), _node("b", "Moka", "13/10/2026")]    # ripubblicato
+    sincronizza(s, fonte)
+    assert s.ids_ritirati() == set()
+
+
 def test_scarica_una_volta_sola(tmp_path):
     s, fonte = _pronto(tmp_path, [_node("a", "Moka", "13/10/2026"), _node("n", "Senza PDF", "13/10/2026", pdf=None)])
     gruppi = gruppi_da_estrarre(s, None)

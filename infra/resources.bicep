@@ -15,6 +15,10 @@ param telegramToken string
 param telegramAdminChat string
 @allowed(['off', 'on'])
 param telegramMode string
+@secure()
+param datasetToken string
+@allowed(['off', 'on'])
+param datasetMode string
 param tokensAlertPerDay int
 
 var storageName = 'stallertaproditn001'
@@ -197,6 +201,15 @@ var jobSecrets = [
   { name: 'telegram-admin-chat', value: telegramAdminChat }
   { name: 'ghcr-token', value: ghcrToken }
 ]
+// open dataset: only the run job publishes it, the replies job does not get the token
+var runEnv = concat(jobEnv, [
+  { name: 'ALLERTA_DATASET', value: datasetMode }
+  { name: 'ALLERTA_DATASET_REPO', value: 'francescocagnetta/allerta-consumatori-dati' }
+  { name: 'ALLERTA_DATASET_TOKEN', secretRef: 'dataset-token' }
+])
+var runSecrets = concat(jobSecrets, [
+  { name: 'dataset-token', value: datasetToken }
+])
 var jobRegistries = [
   {
     server: 'ghcr.io'
@@ -242,7 +255,7 @@ resource runJob 'Microsoft.App/jobs@2024-03-01' = {
         parallelism: 1
         replicaCompletionCount: 1
       }
-      secrets: jobSecrets
+      secrets: runSecrets
       registries: jobRegistries
     }
     template: {
@@ -255,7 +268,7 @@ resource runJob 'Microsoft.App/jobs@2024-03-01' = {
             cpu: json('1.0')
             memory: '2Gi'
           }
-          env: jobEnv
+          env: runEnv
           volumeMounts: jobMounts
         }
       ]

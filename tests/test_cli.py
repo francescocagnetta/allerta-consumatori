@@ -519,3 +519,144 @@ def test_telegram_spento_vale_per_ogni_comando(telegram_finto, monkeypatch, caps
     assert main(["telegram"]) == 1
     assert "Telegram spento" in capsys.readouterr().out
     assert telegram_finto.chiamate == [] and telegram_finto.offsets == []
+
+
+# ---------------- dataset aperto: esporta-dati ----------------
+def test_esporta_dati_scrive_i_due_file(generazione, capsys):
+    from allerta.cli import main
+    from allerta.models import ArchiveEntry
+    from allerta.store import Store
+    _leggi(generazione, LETTURA_COMPLETA)
+    with Store("dati/allerta.db") as s:
+        s.registra_avvisi([ArchiveEntry(id="altro", slug="altro", titolo="Altro", marca="Altra",
+                                        data_pubblicazione=date(2026, 10, 14), motivo_categoria="c",
+                                        pdf_urls=("/y.pdf",))])
+        s.salva_pubblicazione(CHIAVE, "x", "telegram", [1])
+    capsys.readouterr()
+    assert main(["esporta-dati", "--cartella", "fuori"]) == 0
+    assert "dataset: 2 richiami, 1 verificati -> fuori" in capsys.readouterr().out
+    assert (generazione / "fuori" / "richiami.csv").exists()
+    doc = json.loads((generazione / "fuori" / "richiami.json").read_bytes())
+    assert len(doc["recalls"]) == 2 and sum(r["verified"] for r in doc["recalls"]) == 1
+
+
+def test_esporta_dati_esclude_gli_avvisi_ritirati_e_li_riprende_se_ripubblicati(generazione):
+    from allerta.cli import _dati_dataset
+    from allerta.models import ArchiveEntry
+    from allerta.store import Store
+    _leggi(generazione, LETTURA_COMPLETA)
+    with Store("dati/allerta.db") as s:
+        s.registra_avvisi([ArchiveEntry(id="altro", slug="altro", titolo="Altro", marca="Altra",
+                                        data_pubblicazione=date(2026, 10, 14), motivo_categoria="c",
+                                        pdf_urls=("/y.pdf",))])
+        ids = lambda: {r["id"] for r in json.loads(_dati_dataset()["richiami.json"])["recalls"]}
+        tutti = ids()
+        assert "altro" in tutti and len(tutti) == 2
+        s.aggiorna_ritirati({"altro"}, set())
+        assert ids() == tutti - {"altro"}
+        s.aggiorna_ritirati(set(), {"altro"})
+        assert ids() == tutti
+
+
+# ---------------- dataset aperto: passo del giro e allarme ----------------
+@pytest.fixture
+def dataset_giro(telegram_finto, generazione, monkeypatch):
+    """Giro con Telegram finto, passi vuoti, dataset acceso e RepoDati finto (chiamate registrate)."""
+    import allerta.cli
+    import allerta.github_dati
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=42, pausa_secondi=0, giorni_max=100000, dataset=True, dataset_repo="u/dati"),
+                 generazione / "config" / "allerta.json")
+    (generazione / "config" / "segreti.env").write_text("TELEGRAM_TOKEN=123:finto\nALLERTA_DATASET_TOKEN=segreto-xyz\n",
+                                                        encoding="utf-8")
+    for passo in ("_cmd_prepara", "_cmd_estrai", "_cmd_genera"):
+        monkeypatch.setattr(allerta.cli, passo, lambda args: 0)
+    monkeypatch.setattr(allerta.cli, "_dati_dataset", lambda: {"a.csv": b"x"})
+    avvisi = []
+    monkeypatch.setattr(allerta.cli, "_avvisa_giro_fallito", lambda falliti: avvisi.append(falliti))
+
+    class Finto:
+        esiti = []                      # per ogni chiamata: True/False oppure un'eccezione
+        chiamate = []
+
+        def __init__(self, token, repo, http=None):
+            Finto.chiamate.append((token, repo))
+
+        def aggiorna(self, file, messaggio):
+            Finto.chiamate.append((file, messaggio))
+            e = Finto.esiti.pop(0) if Finto.esiti else True
+            if isinstance(e, Exception):
+                raise e
+            return e
+    Finto.esiti, Finto.chiamate = [], []
+    monkeypatch.setattr(allerta.github_dati, "RepoDati", Finto)
+    Finto.avvisi = avvisi
+    return Finto
+
+
+def test_giro_dataset_spento_non_chiama_github(dataset_giro, generazione, capsys):
+    from allerta.cli import main
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=42, pausa_secondi=0, giorni_max=100000), generazione / "config" / "allerta.json")
+    assert main(["giro"]) == 0
+    assert dataset_giro.chiamate == [] and "dataset" not in capsys.readouterr().out
+
+
+def test_giro_dataset_aggiornato(dataset_giro, capsys):
+    from allerta.cli import main
+    dataset_giro.esiti = [True, False]
+    assert main(["giro"]) == 0
+    assert "dataset: aggiornato" in capsys.readouterr().out
+    assert dataset_giro.chiamate[0] == ("segreto-xyz", "u/dati")
+    assert dataset_giro.chiamate[1] == ({"a.csv": b"x"}, "Aggiornamento dei richiami")
+    assert main(["giro"]) == 0
+    assert "dataset: invariato" in capsys.readouterr().out
+
+
+def test_dataset_fallito_tre_volte_allarme(dataset_giro, capsys):
+    from allerta.cli import main
+    dataset_giro.esiti = [RuntimeError("giù")] * 3
+    assert [main(["giro"]) for _ in range(3)] == [0, 0, 1]
+    out = capsys.readouterr().out
+    assert "ERRORE nel passo dataset: RuntimeError: giù" in out and "segreto-xyz" not in out
+    assert dataset_giro.avvisi == [["invio del dataset fallito da 3 giri di fila"]]
+
+
+def test_dataset_riuscito_azzera_il_contatore(dataset_giro):
+    from allerta.cli import main
+    dataset_giro.esiti = [RuntimeError("x"), RuntimeError("x"), True, RuntimeError("x"), RuntimeError("x")]
+    assert [main(["giro"]) for _ in range(5)] == [0] * 5
+    assert dataset_giro.avvisi == []
+
+
+def test_dataset_senza_token_e_fallimento_chiaro(dataset_giro, generazione, capsys):
+    from allerta.cli import main
+    (generazione / "config" / "segreti.env").write_text("TELEGRAM_TOKEN=123:finto\n", encoding="utf-8")
+    assert main(["giro"]) == 0
+    assert "ERRORE nel passo dataset: ValueError: mancano ALLERTA_DATASET_TOKEN" in capsys.readouterr().out
+    assert dataset_giro.chiamate == []
+
+
+def test_dataset_riuscito_non_nasconde_un_errore_precedente(dataset_giro, generazione):
+    from allerta.cli import main
+    from allerta.configurazione import Config, salva_config
+    salva_config(Config(chat_utente=None, pausa_secondi=0, giorni_max=100000, dataset=True, dataset_repo="u/dati"),
+                 generazione / "config" / "allerta.json")
+    assert main(["giro"]) == 1
+    assert dataset_giro.chiamate    # il passo è girato lo stesso
+
+
+def test_dataset_con_telegram_spento_gira(dataset_giro, monkeypatch, capsys):
+    from allerta.cli import main
+    monkeypatch.setenv("ALLERTA_TELEGRAM", "off")
+    assert main(["giro"]) == 0
+    out = capsys.readouterr().out
+    assert "Telegram spento" in out and "dataset: aggiornato" in out
+
+
+def test_dataset_allarme_con_telegram_spento_non_avvisa(dataset_giro, monkeypatch):
+    from allerta.cli import main
+    monkeypatch.setenv("ALLERTA_TELEGRAM", "off")
+    dataset_giro.esiti = [RuntimeError("giù")] * 3
+    assert [main(["giro"]) for _ in range(3)] == [0, 0, 1]
+    assert dataset_giro.avvisi == []
