@@ -737,3 +737,51 @@ def test_giro_errore_di_telegram_non_di_rete_fallisce_subito(telegram_finto, gir
     telegram_finto.errore_updates = ErroreTelegram("getUpdates", "Unauthorized")
     assert main(["giro"]) == 1
     assert "ERRORE nel passo telegram" in capsys.readouterr().out and len(giro_vuoto) == 1
+
+
+def test_risposte_un_turno_riuscito_azzera_il_conto(telegram_finto):
+    from allerta.cli import RETE_RISPOSTE_SOGLIA, main
+    telegram_finto.errore_updates = _rete_giu()
+    assert {main(["risposte"]) for _ in range(RETE_RISPOSTE_SOGLIA - 1)} == {0}
+    telegram_finto.errore_updates = None
+    assert main(["risposte"]) == 0
+    telegram_finto.errore_updates = _rete_giu()
+    assert {main(["risposte"]) for _ in range(RETE_RISPOSTE_SOGLIA - 1)} == {0}
+
+
+def test_giro_riuscito_azzera_il_conto_delle_risposte(telegram_finto, giro_vuoto):
+    from allerta.cli import DB, main
+    from allerta.store import Store
+    telegram_finto.errore_updates = _rete_giu()
+    main(["risposte"])
+    telegram_finto.errore_updates = None
+    assert main(["giro"]) == 0
+    with Store(DB) as s:
+        assert s.kv_leggi("telegram:rete:risposte") == "0"
+
+
+def test_risposte_rete_giu_senza_contatore_fallisce(telegram_finto, monkeypatch):
+    import allerta.cli
+    from allerta.cli import main
+    telegram_finto.errore_updates = _rete_giu()
+    monkeypatch.setattr(allerta.cli, "_conta_falliti", lambda chiave, fallito, store=None: None)
+    assert main(["risposte"]) == 1
+
+
+def test_giro_rete_giu_a_meta_pubblicazione_non_duplica(telegram_finto, generazione, monkeypatch, capsys):
+    """Rete giù mentre parte l'album: il giro non fallisce e il giro dopo non ripubblica (il post forse è uscito)."""
+    import allerta.cli
+    from allerta.cli import DB, main
+    from allerta.store import Store
+    _leggi(generazione, LETTURA_COMPLETA)
+    main(["genera", "--dal", "2026-10-01"])
+    for passo in ("_cmd_prepara", "_cmd_estrai", "_cmd_genera"):
+        monkeypatch.setattr(allerta.cli, passo, lambda args: 0)
+    telegram_finto.errore_al, telegram_finto.errore_incerto = 0, True
+    assert main(["giro"]) == 0
+    assert "si riprova al prossimo giro" in capsys.readouterr().out and telegram_finto.tipo("album") == []
+    with Store(DB) as s:
+        segnati = s.db.execute("SELECT chiave FROM kv WHERE chiave LIKE 'in_corso:%' AND valore != ''").fetchall()
+    assert len(segnati) == 1                                       # forse uscito: non si ripubblica
+    assert main(["giro"]) == 0
+    assert telegram_finto.tipo("album") == []

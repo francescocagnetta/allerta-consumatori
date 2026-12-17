@@ -514,6 +514,7 @@ def _cmd_risposte(args) -> int:
                 with Store(DB) as store:
                     n = elabora_risposte(api, store, cfg, datetime.now(timezone.utc), attesa=0,
                                          dopo_annullo=lambda chiave: _rimanda_controllo(api, store, cfg, chiave))
+                    _conta_falliti("telegram:rete:risposte", False, store)
             except ErroreTelegram as err:
                 if not err.incerto:            # Telegram ha risposto (token revocato, richiesta sbagliata): guasto vero
                     raise
@@ -521,11 +522,12 @@ def _cmd_risposte(args) -> int:
                 # fallisce (email di Azure) solo dopo RETE_RISPOSTE_SOGLIA turni di fila, poi una volta all'ora
                 print(f"ATTENZIONE rete verso Telegram giù ({err}): si riprova al turno dopo")
                 n_giu = _conta_falliti("telegram:rete:risposte", True)
-                if n_giu and n_giu >= RETE_RISPOSTE_SOGLIA and (n_giu - RETE_RISPOSTE_SOGLIA) % RETE_RISPOSTE_SOGLIA == 0:
+                if n_giu is None:              # senza contatore non si sa da quanto: si fallisce come prima
+                    return 1
+                if n_giu >= RETE_RISPOSTE_SOGLIA and (n_giu - RETE_RISPOSTE_SOGLIA) % RETE_RISPOSTE_SOGLIA == 0:
                     print(f"ERRORE rete verso Telegram giù da {n_giu} turni di fila")
                     return 1
                 return 0
-            _conta_falliti("telegram:rete:risposte", False)
     except GiroInCorso:
         print("giro in corso: salto il turno")
         return 0
@@ -600,7 +602,9 @@ def _giro_telegram(cfg, falliti: list[str], n_passi: int, allarme_scarico: str |
         # Allarme ed esecuzione fallita solo dopo RETE_GIRO_SOGLIA giri di fila, poi una volta al giorno
         print(f"ATTENZIONE rete verso Telegram giù ({err}): si riprova al giro dopo")
         n = _conta_falliti("telegram:rete:giro", True)
-        if n and n >= RETE_GIRO_SOGLIA and (n - RETE_GIRO_SOGLIA) % 24 == 0:
+        if n is None:                          # senza contatore non si sa da quanto: si fallisce come prima
+            return _telegram_fallito(err, falliti)
+        if n >= RETE_GIRO_SOGLIA and (n - RETE_GIRO_SOGLIA) % 24 == 0:
             print(f"ERRORE rete verso Telegram giù da {n} giri di fila")
             falliti.append(f"rete verso Telegram giù da {n} giri di fila")
             _avvisa_giro_fallito(falliti)
@@ -609,6 +613,7 @@ def _giro_telegram(cfg, falliti: list[str], n_passi: int, allarme_scarico: str |
         return _telegram_fallito(err, falliti)
     else:
         _conta_falliti("telegram:rete:giro", False)
+        _conta_falliti("telegram:rete:risposte", False)   # il giro ha appena letto i tocchi: la rete c'è
     if len(falliti) == n_passi:
         _avvisa_giro_fallito(falliti)
     elif allarme_scarico:
@@ -623,16 +628,18 @@ def _telegram_fallito(err: Exception, falliti: list[str]) -> int:
     return 1
 
 
-def _conta_falliti(chiave: str, fallito: bool) -> int | None:
+def _conta_falliti(chiave: str, fallito: bool, store=None) -> int | None:
     """Contatore dei fallimenti di fila nella tabella kv: +1 se fallito, 0 altrimenti (scritto solo se cambia).
-    Restituisce il nuovo valore; None se il db non risponde (il contatore non deve mai fermare il lavoro)."""
+    Usa lo store già aperto se c'è. Restituisce il nuovo valore; None se il db non risponde (il contatore non deve
+    mai fermare il lavoro)."""
+    from contextlib import nullcontext
     from .store import Store
     try:
-        with Store(DB) as store:
-            vecchio = store.kv_leggi(chiave)
+        with (nullcontext(store) if store is not None else Store(DB)) as s:
+            vecchio = s.kv_leggi(chiave)
             n = int(vecchio or 0) + 1 if fallito else 0
             if vecchio != str(n):
-                store.kv_scrivi(chiave, str(n))
+                s.kv_scrivi(chiave, str(n))
     except Exception as err:
         print(f"ERRORE contatore {chiave}: {type(err).__name__}")
         return None
