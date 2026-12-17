@@ -2,7 +2,7 @@ import logging
 from datetime import date
 from pathlib import Path
 
-from .archive import parse_nodes, raggruppa, unisci
+from .archive import ids_ritirati, parse_nodes, raggruppa, unisci
 from .models import ArchiveEntry, PdfContent, Richiamo
 from .pdf_reader import leggi_pdf, unisci_pdf
 from .reconcile import riconcilia
@@ -13,7 +13,9 @@ log = logging.getLogger(__name__)
 
 
 def sincronizza(store: Store, fonte) -> list[ArchiveEntry]:
-    return store.registra_avvisi(parse_nodes(fonte.archivio()))
+    nodi = fonte.archivio()
+    store.aggiorna_ritirati(*ids_ritirati(nodi))     # solo il dataset li esclude, il resto del programma non cambia
+    return store.registra_avvisi(parse_nodes(nodi))
 
 
 def gruppi_da_estrarre(store: Store, dal: date | None, rileggi_complete: bool = True) -> list[list[ArchiveEntry]]:

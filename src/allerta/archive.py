@@ -38,6 +38,16 @@ def parse_nodes(nodes: list[dict]) -> list[ArchiveEntry]:
     return out
 
 
+def ids_ritirati(nodes: list[dict]) -> tuple[set[str], set[str]]:
+    """(ritirati, pubblicati): gli id dei nodi che il Ministero ha depubblicato e di quelli oggi pubblicati. Un nodo
+    che manca dall'elenco non conta: ritirato è solo ciò che porta field_depubblicato."""
+    ritirati, pubblicati = set(), set()
+    for n in nodes:
+        if n.get("id"):
+            (ritirati if n.get("field_depubblicato") else pubblicati).add(n["id"])
+    return ritirati, pubblicati
+
+
 def _norm_testo(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 

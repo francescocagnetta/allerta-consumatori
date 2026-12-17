@@ -56,6 +56,18 @@ class Store:
                     nuovi.append(e)
         return nuovi
 
+    def aggiorna_ritirati(self, ritirati: set[str], pubblicati: set[str]) -> None:
+        """Ricorda gli id depubblicati dal Ministero (kv ritirato:<id>); un id di nuovo pubblicato torna normale."""
+        with self.db:
+            for id_ in ritirati:
+                self.db.execute("INSERT OR REPLACE INTO kv (chiave, valore) VALUES (?, '1')", (f"ritirato:{id_}",))
+            for id_ in pubblicati:
+                self.db.execute("DELETE FROM kv WHERE chiave = ?", (f"ritirato:{id_}",))
+
+    def ids_ritirati(self) -> set[str]:
+        return {r[0][len("ritirato:"):] for r in
+                self.db.execute("SELECT chiave FROM kv WHERE chiave LIKE 'ritirato:%'")}
+
     def avvisi(self, dal: date | None = None) -> list[ArchiveEntry]:
         rows = self.db.execute("SELECT json FROM avvisi WHERE data >= ? ORDER BY data, id",
                                ((dal or date.min).isoformat(),)).fetchall()

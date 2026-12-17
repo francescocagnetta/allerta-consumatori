@@ -364,7 +364,8 @@ def _dati_dataset() -> dict[str, bytes]:
     from .episodi import raccogli_episodi
     from .store import Store
     with Store(DB) as store:
-        avvisi = store.avvisi(None)
+        ritirati = store.ids_ritirati()           # depubblicati dal Ministero: fuori dal dataset
+        avvisi = [a for a in store.avvisi(None) if a.id not in ritirati]
         episodi = raccogli_episodi(avvisi, store.estrazioni_salvate(), None)
         righe = dataset.righe(avvisi, episodi, dataset.verifiche(store, episodi))
     return dataset.file_dataset(righe)

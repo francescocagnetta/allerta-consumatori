@@ -540,6 +540,24 @@ def test_esporta_dati_scrive_i_due_file(generazione, capsys):
     assert len(doc["recalls"]) == 2 and sum(r["verified"] for r in doc["recalls"]) == 1
 
 
+def test_esporta_dati_esclude_gli_avvisi_ritirati_e_li_riprende_se_ripubblicati(generazione):
+    from allerta.cli import _dati_dataset
+    from allerta.models import ArchiveEntry
+    from allerta.store import Store
+    _leggi(generazione, LETTURA_COMPLETA)
+    with Store("dati/allerta.db") as s:
+        s.registra_avvisi([ArchiveEntry(id="altro", slug="altro", titolo="Altro", marca="Altra",
+                                        data_pubblicazione=date(2026, 10, 14), motivo_categoria="c",
+                                        pdf_urls=("/y.pdf",))])
+        ids = lambda: {r["id"] for r in json.loads(_dati_dataset()["richiami.json"])["recalls"]}
+        tutti = ids()
+        assert "altro" in tutti and len(tutti) == 2
+        s.aggiorna_ritirati({"altro"}, set())
+        assert ids() == tutti - {"altro"}
+        s.aggiorna_ritirati(set(), {"altro"})
+        assert ids() == tutti
+
+
 # ---------------- dataset aperto: passo del giro e allarme ----------------
 @pytest.fixture
 def dataset_giro(telegram_finto, generazione, monkeypatch):
