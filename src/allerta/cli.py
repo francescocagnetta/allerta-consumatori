@@ -21,6 +21,8 @@ _tenuto = 0                                   # quante volte questo processo ha 
 ATTESA_GIRO = 180                             # secondi: su Azure il lavoro delle risposte può tenere il lucchetto
 SCARICO_SOGLIA = 3                           # giri di fila senza scaricare dal Ministero prima dell'allarme
 DATASET_SOGLIA = 3                           # giri di fila senza inviare il dataset prima dell'allarme
+RETE_GIRO_SOGLIA = 3                         # giri di fila con la rete verso Telegram giù prima dell'allarme
+RETE_RISPOSTE_SOGLIA = 60                    # turni di fila (un'ora) del lavoro delle risposte, idem
 
 
 def _dal_default() -> date:
@@ -499,6 +501,7 @@ def _cmd_risposte(args) -> int:
     from .configurazione import carica_config
     from .store import Store
     from .telegram import elabora_risposte
+    from .telegram_api import ErroreTelegram
     if not carica_config(CONFIG).telegram:
         print("Telegram spento: nessuna risposta letta")
         return 0
@@ -507,9 +510,24 @@ def _cmd_risposte(args) -> int:
             cfg, api = _telegram_pronto()
             if api is None:
                 return 1
-            with Store(DB) as store:
-                n = elabora_risposte(api, store, cfg, datetime.now(timezone.utc), attesa=0,
-                                     dopo_annullo=lambda chiave: _rimanda_controllo(api, store, cfg, chiave))
+            try:
+                with Store(DB) as store:
+                    n = elabora_risposte(api, store, cfg, datetime.now(timezone.utc), attesa=0,
+                                         dopo_annullo=lambda chiave: _rimanda_controllo(api, store, cfg, chiave))
+                    _conta_falliti("telegram:rete:risposte", False, store)
+            except ErroreTelegram as err:
+                if not err.incerto:            # Telegram ha risposto (token revocato, richiesta sbagliata): guasto vero
+                    raise
+                # rete verso Telegram giù: i tocchi restano da Telegram 150 s, si rileggono al turno dopo. L'esecuzione
+                # fallisce (email di Azure) solo dopo RETE_RISPOSTE_SOGLIA turni di fila, poi una volta all'ora
+                print(f"ATTENZIONE rete verso Telegram giù ({err}): si riprova al turno dopo")
+                n_giu = _conta_falliti("telegram:rete:risposte", True)
+                if n_giu is None:              # senza contatore non si sa da quanto: si fallisce come prima
+                    return 1
+                if n_giu >= RETE_RISPOSTE_SOGLIA and (n_giu - RETE_RISPOSTE_SOGLIA) % RETE_RISPOSTE_SOGLIA == 0:
+                    print(f"ERRORE rete verso Telegram giù da {n_giu} turni di fila")
+                    return 1
+                return 0
     except GiroInCorso:
         print("giro in corso: salto il turno")
         return 0
@@ -571,16 +589,31 @@ def _giro_telegram(cfg, falliti: list[str], n_passi: int, allarme_scarico: str |
         print("ERRORE: manca la chat dell'amministratore (ALLERTA_TELEGRAM_ADMIN_CHAT su Azure, "
               "oppure 'allerta telegram collega' in locale)")
         return 1
+    from .telegram_api import ErroreTelegram
     try:
         cfg_t, api = _telegram_pronto()
         if api is None:
             return 1
         _passo_telegram(cfg_t, api)
+    except ErroreTelegram as err:
+        if not err.incerto:
+            return _telegram_fallito(err, falliti)
+        # rete verso Telegram giù (cade 1-6 volte al giorno per un minuto): il passo riparte da capo al giro dopo.
+        # Allarme ed esecuzione fallita solo dopo RETE_GIRO_SOGLIA giri di fila, poi una volta al giorno
+        print(f"ATTENZIONE rete verso Telegram giù ({err}): si riprova al giro dopo")
+        n = _conta_falliti("telegram:rete:giro", True)
+        if n is None:                          # senza contatore non si sa da quanto: si fallisce come prima
+            return _telegram_fallito(err, falliti)
+        if n >= RETE_GIRO_SOGLIA and (n - RETE_GIRO_SOGLIA) % 24 == 0:
+            print(f"ERRORE rete verso Telegram giù da {n} giri di fila")
+            falliti.append(f"rete verso Telegram giù da {n} giri di fila")
+            _avvisa_giro_fallito(falliti)
+            return 1
     except Exception as err:
-        print(f"ERRORE nel passo telegram: {type(err).__name__}: {err}")
-        falliti.append(f"telegram: {type(err).__name__}")
-        _avvisa_giro_fallito(falliti)
-        return 1
+        return _telegram_fallito(err, falliti)
+    else:
+        _conta_falliti("telegram:rete:giro", False)
+        _conta_falliti("telegram:rete:risposte", False)   # il giro ha appena letto i tocchi: la rete c'è
     if len(falliti) == n_passi:
         _avvisa_giro_fallito(falliti)
     elif allarme_scarico:
@@ -588,19 +621,37 @@ def _giro_telegram(cfg, falliti: list[str], n_passi: int, allarme_scarico: str |
     return 1 if allarme_scarico else 0   # su Azure un'esecuzione fallita manda l'email di avviso
 
 
+def _telegram_fallito(err: Exception, falliti: list[str]) -> int:
+    print(f"ERRORE nel passo telegram: {type(err).__name__}: {err}")
+    falliti.append(f"telegram: {type(err).__name__}")
+    _avvisa_giro_fallito(falliti)
+    return 1
+
+
+def _conta_falliti(chiave: str, fallito: bool, store=None) -> int | None:
+    """Contatore dei fallimenti di fila nella tabella kv: +1 se fallito, 0 altrimenti (scritto solo se cambia).
+    Usa lo store già aperto se c'è. Restituisce il nuovo valore; None se il db non risponde (il contatore non deve
+    mai fermare il lavoro)."""
+    from contextlib import nullcontext
+    from .store import Store
+    try:
+        with (nullcontext(store) if store is not None else Store(DB)) as s:
+            vecchio = s.kv_leggi(chiave)
+            n = int(vecchio or 0) + 1 if fallito else 0
+            if vecchio != str(n):
+                s.kv_scrivi(chiave, str(n))
+    except Exception as err:
+        print(f"ERRORE contatore {chiave}: {type(err).__name__}")
+        return None
+    return n
+
+
 def _conta_scarico_fallito(fallito: bool) -> str | None:
     """Conta i giri di fila in cui lo scaricamento dal Ministero fallisce. Gli altri passi vanno avanti e il giro
     sembra riuscito: al giro numero SCARICO_SOGLIA, e poi una volta al giorno, restituisce il testo dell'allarme
     (il giro esce con 1, così su Azure parte l'email). Dal 4 al 13/12/2026 il guasto è rimasto muto per 9 giorni."""
-    from .store import Store
-    try:
-        with Store(DB) as store:
-            n = int(store.kv_leggi("scarico:falliti") or 0) + 1 if fallito else 0
-            store.kv_scrivi("scarico:falliti", str(n))
-    except Exception as err:              # il contatore non deve mai fermare il giro
-        print(f"ERRORE contatore dello scaricamento: {type(err).__name__}")
-        return None
-    if n >= SCARICO_SOGLIA and (n - SCARICO_SOGLIA) % 24 == 0:
+    n = _conta_falliti("scarico:falliti", fallito)
+    if n and n >= SCARICO_SOGLIA and (n - SCARICO_SOGLIA) % 24 == 0:
         return f"scaricamento dal Ministero fallito da {n} giri di fila"
     return None
 
@@ -627,15 +678,8 @@ def _passo_dataset(cfg) -> str | None:
 
 def _conta_dataset_fallito(fallito: bool) -> str | None:
     """Come _conta_scarico_fallito, per l'invio del dataset (chiave kv dataset:falliti)."""
-    from .store import Store
-    try:
-        with Store(DB) as store:
-            n = int(store.kv_leggi("dataset:falliti") or 0) + 1 if fallito else 0
-            store.kv_scrivi("dataset:falliti", str(n))
-    except Exception as err:              # il contatore non deve mai fermare il giro
-        print(f"ERRORE contatore del dataset: {type(err).__name__}")
-        return None
-    if n >= DATASET_SOGLIA and (n - DATASET_SOGLIA) % 24 == 0:
+    n = _conta_falliti("dataset:falliti", fallito)
+    if n and n >= DATASET_SOGLIA and (n - DATASET_SOGLIA) % 24 == 0:
         return f"invio del dataset fallito da {n} giri di fila"
     return None
 

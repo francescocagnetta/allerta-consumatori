@@ -8,12 +8,16 @@ class FintoTelegram:
         self.formati = []                     # parse_mode di ogni didascalia inviata
         self.errore_al = errore_al            # dopo quanti invii di immagini alzare ErroreTelegram (una volta)
         self.risposte_rotte = risposte_rotte  # answerCallbackQuery fallisce (query troppo vecchia)
+        self.errore_incerto = False           # l'errore di errore_al è di rete (nessuna risposta da Telegram)
+        self.errore_updates = None            # eccezione da alzare a ogni getUpdates (rete giù, token revocato)
 
     def _nuovo(self):
         if self.errore_al is not None:
             if self.errore_al == 0:
                 from allerta.telegram_api import ErroreTelegram
                 self.errore_al = None
+                if self.errore_incerto:
+                    raise ErroreTelegram("sendMediaGroup", "TimeoutError", incerto=True)
                 raise ErroreTelegram("sendMediaGroup", "Too Many Requests", 30)
             self.errore_al -= 1
         self._id += 1
@@ -56,6 +60,8 @@ class FintoTelegram:
         self.chiamate.append(("risposta", callback_id, testo))
 
     def get_updates(self, offset, attesa=0):
+        if self.errore_updates is not None:
+            raise self.errore_updates
         self.offsets.append(offset)
         self.attese.append(attesa)
         return [u for u in self.updates if offset is None or u["update_id"] >= offset]
