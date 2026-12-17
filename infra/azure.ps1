@@ -10,6 +10,8 @@
 
   -Telegram is mandatory with -Create ("off": Azure never talks to Telegram; "on": the jobs publish and read the button taps):
   a redeploy must never turn the channel off, or on, by omission. Without -Create the preview uses "off".
+  -Dataset on|off (default off) switches the open dataset published by the run job: with -Create -Dataset on it also reads
+  ALLERTA_DATASET_TOKEN (fine-grained GitHub token for the dataset repository) from config/segreti.env and stops with an error if it is missing.
   The subscription is always passed: the CLI default may be a different one.
 
 .EXAMPLE
@@ -21,6 +23,7 @@ param(
     [Parameter(Mandatory)][string]$Image,
     [Parameter(Mandatory)][string]$GhcrUser,
     [ValidateSet('off', 'on')][string]$Telegram,
+    [ValidateSet('off', 'on')][string]$Dataset = 'off',
     [string]$Region = 'italynorth',
     [string]$SecretsFile = '',
     [switch]$Create
@@ -47,6 +50,7 @@ if (-not $Telegram) {
 $telegramToken = 'placeholder'
 $telegramAdminChat = 'placeholder'
 $ghcrToken = 'placeholder'
+$datasetToken = 'placeholder'
 if ($Create) {
     if (-not (Test-Path -LiteralPath $SecretsFile)) { throw "$SecretsFile is missing" }
     $telegramToken = (Read-Secrets $SecretsFile)['TELEGRAM_TOKEN']
@@ -54,6 +58,10 @@ if ($Create) {
     $telegramAdminChat = (Read-Secrets $SecretsFile)['TELEGRAM_ADMIN_CHAT']
     if ($telegramAdminChat -notmatch '^-?\d+$') {
         throw "in $SecretsFile the key TELEGRAM_ADMIN_CHAT is missing or not an integer"
+    }
+    if ($Dataset -eq 'on') {
+        $datasetToken = (Read-Secrets $SecretsFile)['ALLERTA_DATASET_TOKEN']
+        if (-not $datasetToken) { throw "in $SecretsFile the key ALLERTA_DATASET_TOKEN is missing or empty (needed with -Dataset on)" }
     }
     $ghcrToken = (gh auth token).Trim()
     if ($LASTEXITCODE -ne 0 -or -not $ghcrToken) { throw 'gh auth token did not return a token' }
@@ -71,6 +79,8 @@ $document = [ordered]@{
         telegramToken = @{ value = $telegramToken }
         telegramAdminChat = @{ value = $telegramAdminChat }
         telegramMode  = @{ value = $Telegram }
+        datasetToken  = @{ value = $datasetToken }
+        datasetMode   = @{ value = $Dataset }
     }
 }
 $paramFile = Join-Path ([IO.Path]::GetTempPath()) ("allerta-parameters-{0}.json" -f [guid]::NewGuid().ToString('N'))

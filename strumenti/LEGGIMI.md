@@ -12,6 +12,25 @@ TELEGRAM_ADMIN_CHAT=<numero della chat dell'amministratore, serve per il deploy 
 Non incollare mai la chiave in chat, nei messaggi o nei file versionati. Su Azure la chiave arriva ai lavori come
 segreto di Container Apps (variabile `TELEGRAM_TOKEN`), non da file.
 
+## Dati aperti
+
+Il giro può pubblicare i richiami come dati aperti nel repository `francescocagnetta/allerta-consumatori-dati`.
+Serve un token GitHub a grana fine, creato su GitHub in Settings > Developer settings > Personal access tokens >
+Fine-grained tokens:
+
+- Repository access: solo `allerta-consumatori-dati` (Only select repositories);
+- Permissions > Repository permissions: Contents = Read and write (nient'altro);
+- Expiration: 1 anno (rinnovarlo prima della scadenza: se scade il giro continua, ma i dati non si aggiornano).
+
+Mettilo in `config/segreti.env` (escluso da git) con questa riga:
+
+```
+ALLERTA_DATASET_TOKEN=<il token a grana fine>
+```
+
+Su Azure si accende con `infra/azure.ps1 -Dataset on` (con `-Create` legge il token da quel file; il segreto
+`dataset-token` va solo al lavoro del giro). Non incollare mai il token in chat, nei messaggi o nei file versionati.
+
 ## Collegare la tua chat
 
 1. Su Telegram scrivi `/start` a @allertaconsumatori_bot.
